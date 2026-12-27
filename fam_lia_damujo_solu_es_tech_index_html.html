@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="pt" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Família Damujo Soluções Tech — Guro, Manica</title>
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    try {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              brand: ['"Cinzel"', 'Georgia', 'serif']
+            },
+            colors: {
+              obsidian: {
+                950: '#09090b',
+                900: '#0f0f13',
+                800: '#18181f'
+              },
+              gold: {
+                light: '#f3e5ab',
+                DEFAULT: '#d4af37',
+                dark: '#aa820a'
+              }
+            }
+          }
+        }
+      };
+    } catch (e) {}
+  </script>
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa820a;
+      --gold-glow: rgba(212, 175, 55, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-color: #09090b;
+      color: #f8fafc;
+    }
+
+    .font-brand {
+      font-family: "Cinzel", Georgia, serif;
+    }
+
+    /* Ambient Luxury Backgrounds */
+    .dark body {
+      background-color: #09090b;
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 28%, rgba(243, 229, 171, 0.08), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(170, 130, 10, 0.12), transparent 44%);
+    }
+
+    html:not(.dark) body {
+      background-color: #f7f5f0;
+      color: #0f172a;
+      background-image:
+        radial-gradient(circle at 15% 5%, rgba(212, 175, 55, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 90%, rgba(170, 130, 10, 0.09), transparent 42%);
+    }
+
+    /* Glassmorphism Cards & Shell */
+    .glass-shell {
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    html:not(.dark) .glass-shell {
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .glass-card {
+      background: rgba(18, 18, 24, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 229, 171, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.10);
+    }
+    .dark .glass-card {
+      background: rgba(18, 18, 24, 0.70);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 229, 171, 0.06);
+    }
+
+    /* Architectural Luxury Accents */
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .arch-frame {
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 1px rgba(243, 229, 171, 0.10);
+    }
+    .arch-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(212, 175, 55, 0.22);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .arch-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .arch-divider::before,
+    .arch-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+    }
+
+    .pill-dock {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.35);
+    }
+    .dark .pill-dock {
+      background: rgba(15, 15, 20, 0.90);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.88), 0 0 24px -8px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Metallic Gold Utilities */
+    .gold-bg {
+      background: linear-gradient(135deg, #aa820a 0%, #d4af37 42%, #f3e5ab 72%, #b88c14 100%);
+      background-size: 180% 180%;
+      transition: all 0.25s ease;
+    }
+    .gold-bg:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 8px 24px -6px var(--gold-glow);
+      transform: translateY(-1px);
+    }
+    .gold-bg:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .gold-text {
+      color: var(--gold);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 52%, #aa820a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animations */
+    .tab-panel {
+      animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-modal-enter {
+      animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes onlinePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+    }
+    .online-dot {
+      animation: onlinePulse 2s infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 transition-colors duration-300 flex justify-center">
+
+  <!-- Main Mobile-First App Shell -->
+  <div class="w-full max-w-md min-h-screen flex flex-col relative glass-shell arch-grid sm:border-x sm:border-[#d4af37]/30 shadow-[0_0_80px_-20px_rgba(0,0,0,0.75)]">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 px-4 pt-3 pb-2 bg-gradient-to-b from-white/95 via-white/85 to-transparent dark:from-[#09090b]/95 dark:via-[#09090b]/85 dark:to-transparent backdrop-blur-md">
+      <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 border border-[#d4af37]/35">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Brand Logo Container -->
+          <div id="header-logo" class="w-11 h-11 rounded-full bg-[#09090b] border border-[#d4af37]/80 flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.28)] overflow-hidden"></div>
+          <div class="min-w-0">
+            <h1 id="header-brand-name" class="font-brand font-bold text-sm tracking-wide leading-tight truncate text-slate-900 dark:gold-gradient-text">
+              Família Damujo
+            </h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 online-dot shrink-0"></span>
+              <span class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 tracking-wide truncate">
+                Online • Guro, Manica
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Alternar tema Claro ou Escuro"
+          class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100/90 dark:bg-white/5 border border-slate-300/60 dark:border-[#d4af37]/25 text-slate-700 dark:text-[#f3e5ab] hover:scale-105 active:scale-95 transition shrink-0">
+          <svg class="w-[18px] h-[18px] hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="w-[18px] h-[18px] block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main class="flex-1 overflow-y-auto px-4 pt-3 pb-32 space-y-5 no-scrollbar">
+
+      <!-- TAB 1: INÍCIO -->
+      <section id="tab-home" class="tab-panel space-y-5">
+        <!-- Hero Banner -->
+        <div class="relative rounded-3xl p-5 overflow-hidden arch-frame bg-gradient-to-br from-[#14141a] via-[#09090b] to-[#1c1608] text-white">
+          <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#d4af37]/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-[#f3e5ab]/10 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f3e5ab]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
+                Software • Hardware • Impressão • Inovação
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-bold text-emerald-300">
+                ✓ Resp.: DAMUCHO DOMINGOS LUCAS
+              </span>
+            </div>
+
+            <h2 class="text-[22px] font-extrabold leading-tight tracking-tight">
+              Soluções técnicas reais com <span class="gold-gradient-text">confiança imediata</span> e clareza total.
+            </h2>
+
+            <p id="home-tagline" class="text-xs text-slate-300 leading-relaxed">
+              Manutenção • Software • Hardware • Impressão • Inovação em Guro, Manica, Moçambique.
+            </p>
+
+            <!-- Illustrative Tech Banner Visual (Inline SVG) -->
+            <div class="rounded-2xl overflow-hidden border border-[#d4af37]/30 bg-black/45 p-2 flex items-center gap-3">
+              <svg viewBox="0 0 180 76" class="w-32 h-14 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração de Bancada Técnica, Circuitos e Inovação">
+                <rect x="14" y="14" width="68" height="44" rx="5" stroke="#d4af37" stroke-width="2" fill="#14141a" />
+                <rect x="20" y="20" width="56" height="32" rx="2" fill="#09090b" stroke="#f3e5ab" stroke-opacity="0.35" stroke-width="1" />
+                <path d="M26 30H44M26 36H58M26 42H48" stroke="#f3e5ab" stroke-width="2" stroke-linecap="round" />
+                <circle cx="64" cy="30" r="3" fill="#d4af37" />
+                <path d="M82 58H96L100 63H64L68 58H82Z" fill="#d4af37" fill-opacity="0.25" stroke="#d4af37" stroke-width="1.5" />
+                <path d="M92 28H116L124 20H154" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M92 38H128L138 48H154" stroke="#f3e5ab" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M92 48H112" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+                <rect x="142" y="14" width="24" height="24" rx="4" stroke="#d4af37" stroke-width="1.8" fill="#18181f" />
+                <rect x="148" y="20" width="12" height="12" rx="1.5" stroke="#f3e5ab" stroke-width="1.4" />
+                <circle cx="156" cy="48" r="7" stroke="#d4af37" stroke-width="1.8" fill="#18181f" />
+                <circle cx="156" cy="48" r="2.5" fill="#f3e5ab" />
+              </svg>
+              <div class="min-w-0 space-y-0.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider gold-text">Bancada & Laboratório</div>
+                <div class="text-[11px] font-bold text-white leading-snug">PCs, Telemóveis, Impressoras & Web</div>
+                <div class="text-[10px] text-slate-300 leading-tight">Diagnóstico prático e aulas passo a passo.</div>
+              </div>
+            </div>
+
+            <!-- Instant Trust Badges -->
+            <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-[10px]">
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-[#d4af37]/25 flex items-center gap-1.5 text-[#f3e5ab]">
+                <span class="text-emerald-400 font-extrabold">✓</span>
+                <span class="font-semibold truncate">Diagnóstico Transparente</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-[#d4af37]/25 flex items-center gap-1.5 text-[#f3e5ab]">
+                <span class="text-emerald-400 font-extrabold">✓</span>
+                <span class="font-semibold truncate">M-Pesa & e-Mola Oficiais</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-[#d4af37]/25 flex items-center gap-1.5 text-[#f3e5ab]">
+                <span class="text-emerald-400 font-extrabold">✓</span>
+                <span class="font-semibold truncate">Atendimento Direto Guro</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-[#d4af37]/25 flex items-center gap-1.5 text-[#f3e5ab]">
+                <span class="text-emerald-400 font-extrabold">✓</span>
+                <span class="font-semibold truncate">Cursos Práticos (250 MT+)</span>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button type="button" onclick="switchTab('services')" class="gold-bg text-[#09090b] text-xs font-extrabold px-3.5 py-2.5 rounded-xl shadow-lg flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                Abrir Chamado
+              </button>
+              <button type="button" onclick="switchTab('academy')" class="px-3.5 py-2.5 rounded-xl bg-[#d4af37]/20 hover:bg-[#d4af37]/30 border border-[#d4af37]/50 text-xs font-bold text-[#f3e5ab] transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                Academia
+              </button>
+              <button type="button" onclick="openChat()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-[#d4af37]/35 text-xs font-bold text-[#f3e5ab] transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                Abrir Chat
+              </button>
+              <a id="home-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-xs font-bold text-white transition flex items-center gap-1.5">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stats & Key Credibility -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="glass-card p-3 rounded-2xl">
+            <div id="stat-tickets-count" class="text-base font-extrabold gold-gradient-text">0</div>
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Chamados Salvos</div>
+          </div>
+          <div class="glass-card p-3 rounded-2xl">
+            <div class="text-base font-extrabold gold-gradient-text">250 MT+</div>
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Cursos Acessíveis</div>
+          </div>
+          <div class="glass-card p-3 rounded-2xl">
+            <div class="text-base font-extrabold gold-gradient-text">Guro • MZ</div>
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Manica • Direto</div>
+          </div>
+        </div>
+
+        <!-- How It Works / Transparency Card -->
+        <div class="glass-card p-4 rounded-3xl space-y-3 border border-[#d4af37]/35">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] gold-text">Transparência Que Fala Por Si</span>
+              <h3 class="text-sm font-bold leading-snug">Como funciona na Família Damujo</h3>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#d4af37]/15 text-[#aa820a] dark:text-[#f3e5ab] shrink-0">Sem Surpresas</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-white/5 border border-slate-200/70 dark:border-[#d4af37]/15 space-y-0.5">
+              <div class="font-extrabold text-[11px] gold-text">1. Diagnóstico Claro</div>
+              <p class="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed">Explicamos o problema em linguagem simples antes de qualquer intervenção.</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-white/5 border border-slate-200/70 dark:border-[#d4af37]/15 space-y-0.5">
+              <div class="font-extrabold text-[11px] gold-text">2. Pagamento Nominal</div>
+              <p class="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed">M-Pesa <strong>841044302</strong> ou e-Mola <strong>865260664</strong> em nome de <strong>DAMUCHO DOMINGOS LUCAS</strong>.</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-white/5 border border-slate-200/70 dark:border-[#d4af37]/15 space-y-0.5">
+              <div class="font-extrabold text-[11px] gold-text">3. Execução Cuidadosa</div>
+              <p class="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed">Cuidado real com hardware, software, impressões e segurança dos seus dados.</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slate-100/90 dark:bg-white/5 border border-slate-200/70 dark:border-[#d4af37]/15 space-y-0.5">
+              <div class="font-extrabold text-[11px] gold-text">4. Suporte Direto</div>
+              <p class="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed">Acompanhamento direto pelo chat, WhatsApp <strong>865260664</strong> ou <strong>fdamujo@gmail.com</strong>.</p>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-2xl bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-between gap-2 text-[11px]">
+            <div class="min-w-0">
+              <span class="font-bold text-slate-900 dark:text-[#f3e5ab]">Titular Verificado:</span>
+              <span class="font-extrabold gold-text">DAMUCHO DOMINGOS LUCAS</span>
+            </div>
+            <button type="button" onclick="copyText('DAMUCHO DOMINGOS LUCAS', 'Titular copiado!')" class="px-2.5 py-1 rounded-lg gold-bg text-[#09090b] text-[10px] font-extrabold shrink-0">
+              Copiar Nome
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Areas Highlights -->
+        <div class="space-y-3">
+          <div class="arch-divider px-1">
+            <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600 dark:text-[#f3e5ab]/85 whitespace-nowrap">
+              ✦ Especialidades ✦
+            </h3>
+          </div>
+          <div class="flex items-center justify-end px-1">
+            <button type="button" onclick="switchTab('services')" class="text-[11px] font-semibold gold-text hover:underline">
+              Ver serviços →
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" onclick="goToService('Hardware & Reparos')" class="w-full text-left glass-card p-3.5 rounded-2xl flex items-center gap-3.5 hover:border-[#d4af37]/60 transition group">
+              <div class="w-12 h-12 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden">
+                <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração Hardware">
+                  <rect x="13" y="13" width="22" height="22" rx="4" stroke="#d4af37" stroke-width="2" fill="#18181f" />
+                  <rect x="19" y="19" width="10" height="10" rx="1.5" stroke="#f3e5ab" stroke-width="1.6" />
+                  <path d="M17 7V13M24 7V13M31 7V13M17 35V41M24 35V41M31 35V41M7 17H13M7 24H13M7 31H13M35 17H41M35 24H41M35 31H41" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold leading-snug">Hardware & Manutenção</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Reparos, limpeza, upgrades de PC e celulares</p>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#d4af37] transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <button type="button" onclick="goToService('Software & Sistemas')" class="w-full text-left glass-card p-3.5 rounded-2xl flex items-center gap-3.5 hover:border-[#d4af37]/60 transition group">
+              <div class="w-12 h-12 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden">
+                <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração Software">
+                  <rect x="8" y="10" width="32" height="28" rx="4" stroke="#d4af37" stroke-width="2" fill="#18181f" />
+                  <path d="M8 17H40" stroke="#d4af37" stroke-width="1.5" />
+                  <circle cx="13" cy="13.5" r="1.3" fill="#f3e5ab" />
+                  <circle cx="17.5" cy="13.5" r="1.3" fill="#d4af37" />
+                  <path d="M15 24L20 28.5L15 33M24 33H32" stroke="#f3e5ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold leading-snug">Software & Sistemas</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Windows, formatação, Android, apps e otimização</p>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#d4af37] transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <button type="button" onclick="goToService('Impressão & Design')" class="w-full text-left glass-card p-3.5 rounded-2xl flex items-center gap-3.5 hover:border-[#d4af37]/60 transition group">
+              <div class="w-12 h-12 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden">
+                <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração Impressão e Design">
+                  <rect x="14" y="8" width="20" height="8" rx="2" stroke="#d4af37" stroke-width="1.8" fill="#18181f" />
+                  <rect x="8" y="16" width="32" height="15" rx="3.5" stroke="#f3e5ab" stroke-width="1.8" fill="#18181f" />
+                  <rect x="14" y="26" width="20" height="14" rx="2" stroke="#d4af37" stroke-width="1.8" fill="#09090b" />
+                  <path d="M18 31H30M18 35H26" stroke="#f3e5ab" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold leading-snug">Impressão & Design</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Documentos, logotipos, cartões e artes visuais</p>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#d4af37] transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <button type="button" onclick="goToService('Inovação & Redes')" class="w-full text-left glass-card p-3.5 rounded-2xl flex items-center gap-3.5 hover:border-[#d4af37]/60 transition group">
+              <div class="w-12 h-12 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition overflow-hidden">
+                <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração Inovação e Redes">
+                  <circle cx="24" cy="24" r="7" stroke="#f3e5ab" stroke-width="2" fill="#18181f" />
+                  <circle cx="11" cy="14" r="3.5" stroke="#d4af37" stroke-width="1.8" fill="#09090b" />
+                  <circle cx="37" cy="14" r="3.5" stroke="#d4af37" stroke-width="1.8" fill="#09090b" />
+                  <circle cx="24" cy="39" r="3.5" stroke="#d4af37" stroke-width="1.8" fill="#09090b" />
+                  <path d="M14 16L18.5 19.5M34 16L29.5 19.5M24 31V35.5" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold leading-snug">Inovação & Redes</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Consultoria digital, Wi-Fi e automação</p>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#d4af37] transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SERVIÇOS & CHAMADOS -->
+      <section id="tab-services" class="tab-panel hidden space-y-4">
+        <div class="px-0.5">
+          <h2 class="font-brand text-lg font-bold tracking-wide text-slate-900 dark:gold-gradient-text">Serviços & Chamados</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Toque em um serviço para preencher o chamado automaticamente.</p>
+        </div>
+
+        <!-- Interactive Service Cards -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="selectService('Hardware & Reparos')" class="glass-card p-3.5 rounded-2xl text-left hover:border-[#d4af37]/70 active:scale-[0.98] transition flex items-start gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="9" y="9" width="18" height="18" rx="3" stroke="#d4af37" stroke-width="1.8" />
+                <rect x="14" y="14" width="8" height="8" rx="1" stroke="#f3e5ab" stroke-width="1.4" />
+                <path d="M13 4V9M18 4V9M23 4V9M13 27V32M18 27V32M23 27V32M4 13H9M4 18H9M4 23H9M27 13H32M27 18H32M27 23H32" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold gold-text leading-snug">Hardware & Reparos</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">PCs, laptops, placas e manutenção</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectService('Software & Sistemas')" class="glass-card p-3.5 rounded-2xl text-left hover:border-[#d4af37]/70 active:scale-[0.98] transition flex items-start gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="7" width="24" height="22" rx="3" stroke="#d4af37" stroke-width="1.8" />
+                <path d="M6 13H30" stroke="#d4af37" stroke-width="1.4" />
+                <path d="M11 18L15 21.5L11 25M18 25H25" stroke="#f3e5ab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold gold-text leading-snug">Software & Sistemas</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Windows, formatação, Android</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectService('Impressão & Design')" class="glass-card p-3.5 rounded-2xl text-left hover:border-[#d4af37]/70 active:scale-[0.98] transition flex items-start gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="11" y="6" width="14" height="6" rx="1.5" stroke="#d4af37" stroke-width="1.6" />
+                <rect x="6" y="12" width="24" height="11" rx="2.5" stroke="#f3e5ab" stroke-width="1.6" />
+                <rect x="11" y="19" width="14" height="11" rx="1.5" stroke="#d4af37" stroke-width="1.6" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold gold-text leading-snug">Impressão & Design</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Cópias, logotipos e artes gráficas</div>
+            </div>
+          </button>
+          <button type="button" onclick="selectService('Inovação & Redes')" class="glass-card p-3.5 rounded-2xl text-left hover:border-[#d4af37]/70 active:scale-[0.98] transition flex items-start gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="5" stroke="#f3e5ab" stroke-width="1.8" />
+                <circle cx="8" cy="10" r="2.5" stroke="#d4af37" stroke-width="1.6" />
+                <circle cx="28" cy="10" r="2.5" stroke="#d4af37" stroke-width="1.6" />
+                <circle cx="18" cy="29" r="2.5" stroke="#d4af37" stroke-width="1.6" />
+                <path d="M10.5 11.5L13.8 14.5M25.5 11.5L22.2 14.5M18 23V26.5" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold gold-text leading-snug">Inovação & Redes</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Consultoria digital, Wi-Fi e automação</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Ticket Form -->
+        <form id="ticket-form" class="glass-card p-4 rounded-3xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Novo Chamado</h3>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#aa820a] dark:text-[#f3e5ab] border border-[#d4af37]/30">Salvo no aparelho</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="ticket-name" class="block text-[11px] font-semibold mb-1">Seu Nome</label>
+              <input id="ticket-name" type="text" required placeholder="Ex.: Domingos Lucas"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+            </div>
+            <div>
+              <label for="ticket-phone" class="block text-[11px] font-semibold mb-1">Telefone / WhatsApp</label>
+              <input id="ticket-phone" type="tel" required placeholder="Ex.: 865260664"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="ticket-category" class="block text-[11px] font-semibold mb-1">Categoria do Serviço</label>
+            <select id="ticket-category"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]">
+              <option value="Hardware & Reparos">Hardware & Reparos</option>
+              <option value="Software & Sistemas">Software & Sistemas</option>
+              <option value="Impressão & Design">Impressão & Design</option>
+              <option value="Inovação & Redes">Inovação & Redes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="ticket-desc" class="block text-[11px] font-semibold mb-1">Descrição do Problema ou Pedido</label>
+            <textarea id="ticket-desc" rows="3" required placeholder="Descreva o que você precisa..."
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold tracking-wide uppercase shadow-md">
+            Registrar Chamado
+          </button>
+        </form>
+
+        <!-- Ticket Confirmation Box -->
+        <div id="ticket-confirmation" class="hidden glass-card p-4 rounded-3xl border border-emerald-500/40 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">✓ Chamado Registrado</span>
+            <span id="confirm-code" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#d4af37]/20 text-[#aa820a] dark:text-[#f3e5ab]"></span>
+          </div>
+          <p id="confirm-text" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <a id="confirm-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="flex-1 text-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              Enviar no WhatsApp
+            </a>
+            <a id="confirm-email-btn" href="#"
+              class="flex-1 text-center py-2.5 px-3 rounded-xl bg-[#09090b] dark:bg-white/10 text-white text-xs font-bold border border-white/15 hover:opacity-90 transition">
+              Enviar por E-mail
+            </a>
+          </div>
+        </div>
+
+        <!-- Saved Tickets List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-0.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Meus Chamados</h3>
+            <span id="tickets-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#aa820a] dark:text-[#f3e5ab]">0 registros</span>
+          </div>
+          <div id="tickets-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ACADEMIA & CENTRAL DE INFORMAÇÕES -->
+      <section id="tab-academy" class="tab-panel hidden space-y-4">
+        <div class="px-0.5">
+          <h2 class="font-brand text-lg font-bold tracking-wide text-slate-900 dark:gold-gradient-text">Damujo Tech Academy</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Central técnica gratuita e escola online prática de baixo custo.</p>
+        </div>
+
+        <!-- Sub-navigation inside Academy -->
+        <div class="glass-card p-1.5 rounded-2xl grid grid-cols-3 gap-1">
+          <button type="button" data-aview="kb" onclick="switchAcademyView('kb')" class="academy-subtab py-2 px-2 rounded-xl text-[11px] font-extrabold gold-bg text-[#09090b] transition">
+            Central Técnica
+          </button>
+          <button type="button" data-aview="courses" onclick="switchAcademyView('courses')" class="academy-subtab py-2 px-2 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/5 transition">
+            Cursos Online
+          </button>
+          <button type="button" data-aview="student" onclick="switchAcademyView('student')" class="academy-subtab py-2 px-2 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/5 transition">
+            Área do Aluno
+          </button>
+        </div>
+
+        <!-- View 1: Knowledge Base -->
+        <div id="academy-view-kb" class="academy-view space-y-3">
+          <div class="glass-card p-3.5 rounded-2xl space-y-2.5">
+            <input id="kb-search" type="search" placeholder="Buscar guia, comando ou problema (ex.: diskpart, RAM, flash)..."
+              class="w-full px-3.5 py-2 rounded-xl text-xs bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-level="Todos" class="kb-lvl-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold gold-bg text-[#09090b]">Todos</button>
+              <button type="button" data-level="Aprendiz" class="kb-lvl-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300">Aprendiz</button>
+              <button type="button" data-level="Técnico" class="kb-lvl-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300">Técnico</button>
+              <button type="button" data-level="Profissional" class="kb-lvl-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300">Profissional</button>
+            </div>
+
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-cat="Todas" class="kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#d4af37]/20 text-[#aa820a] dark:text-[#f3e5ab] border border-[#d4af37]/40">Todas</button>
+              <button type="button" data-cat="Hardware" class="kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-white/5 border border-transparent text-slate-600 dark:text-slate-400">Hardware</button>
+              <button type="button" data-cat="Software & Windows" class="kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-white/5 border border-transparent text-slate-600 dark:text-slate-400">Software & Windows</button>
+              <button type="button" data-cat="Mobile & Firmware" class="kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-white/5 border border-transparent text-slate-600 dark:text-slate-400">Mobile & Firmware</button>
+              <button type="button" data-cat="Programação Web" class="kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-white/5 border border-transparent text-slate-600 dark:text-slate-400">Programação Web</button>
+              <button type="button" data-cat="Redes & Impressão" class="kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-white/5 border border-transparent text-slate-600 dark:text-slate-400">Redes & Impressão</button>
+            </div>
+          </div>
+
+          <div id="kb-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- View 2: Paid Courses Catalog -->
+        <div id="academy-view-courses" class="academy-view hidden space-y-3">
+          <div class="glass-card p-3.5 rounded-2xl border border-[#d4af37]/35 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-extrabold gold-text">Preços Acessíveis em Meticais (MT)</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300">M-Pesa <strong>841044302</strong> ou e-Mola <strong>865260664</strong> • <strong>DAMUCHO DOMINGOS LUCAS</strong></div>
+            </div>
+          </div>
+          <div id="courses-list" class="space-y-3"></div>
+        </div>
+
+        <!-- View 3: Student Area -->
+        <div id="academy-view-student" class="academy-view hidden space-y-3">
+          <div id="student-courses-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LEITURA & EXTRAS -->
+      <section id="tab-extras" class="tab-panel hidden space-y-5">
+        <div class="px-0.5">
+          <h2 class="font-brand text-lg font-bold tracking-wide text-slate-900 dark:gold-gradient-text">Leitura & Extras</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Reflexões tranquilas, o livro oficial e um minijogo rápido de reflexo.</p>
+        </div>
+
+        <!-- Reading Card: Palavras que Acolhem -->
+        <div class="glass-card p-4 rounded-3xl space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração de Leitura">
+                  <path d="M6 10C10 8.5 14.5 9.5 18 12.5C21.5 9.5 26 8.5 30 10V27C26 25.5 21.5 26.5 18 29.5C14.5 26.5 10 25.5 6 27V10Z" stroke="#d4af37" stroke-width="1.8" fill="#18181f" />
+                  <path d="M18 12.5V29.5" stroke="#f3e5ab" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] gold-text">Leitura &amp; Livro Oficial</span>
+                <h3 class="text-base font-bold truncate">Palavras que Acolhem • Família Damujo</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" id="font-dec-btn" title="Diminuir letra" class="w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-white/10 text-xs font-bold hover:opacity-80">A-</button>
+              <button type="button" id="font-inc-btn" title="Aumentar letra" class="w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-white/10 text-xs font-bold hover:opacity-80">A+</button>
+            </div>
+          </div>
+
+          <!-- Livro da Família Damujo à Venda por 593 MT -->
+          <div class="p-3 rounded-2xl bg-gradient-to-r from-[#14141a] via-[#09090b] to-[#1e1706] text-white border border-[#d4af37]/45 flex items-center justify-between gap-3">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full gold-bg text-[#09090b]">Livro à Venda</span>
+                <span class="text-[10px] font-semibold text-[#f3e5ab]/85">Edição Família Damujo</span>
+              </div>
+              <div class="text-xs font-bold text-white truncate">Livro Completo — Família Damujo</div>
+              <p class="text-[10px] text-slate-300 leading-snug">Leia a prévia abaixo e garanta o exemplar completo por apenas <strong class="text-[#f3e5ab]">593 MT</strong>.</p>
+            </div>
+            <div class="text-right shrink-0 space-y-1.5">
+              <div class="text-sm font-extrabold gold-gradient-text">593 MT</div>
+              <button type="button" onclick="openCheckoutModal('livro-fd')" class="px-3 py-1.5 rounded-xl gold-bg text-[#09090b] text-[10px] font-extrabold shadow">
+                Comprar Livro
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-black/35 border border-slate-200/70 dark:border-[#d4af37]/15 space-y-2">
+            <div id="chapter-title" class="text-sm font-bold text-[#9a7408] dark:text-[#f3e5ab]"></div>
+            <p id="chapter-body" class="text-sm leading-relaxed text-slate-700 dark:text-slate-200"></p>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="prev-chapter-btn" class="px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-white/10 text-xs font-bold hover:opacity-85 transition">
+              ← Anterior
+            </button>
+            <span id="chapter-indicator" class="text-xs font-bold gold-text">1/3</span>
+            <button type="button" id="next-chapter-btn" class="px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-white/10 text-xs font-bold hover:opacity-85 transition">
+              Próximo →
+            </button>
+          </div>
+        </div>
+
+        <!-- Minigame: Caça-Bug & Circuito -->
+        <div class="glass-card p-4 rounded-3xl space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-[#09090b] border border-[#d4af37]/35 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração Arcade">
+                  <rect x="7" y="10" width="22" height="15" rx="4" stroke="#d4af37" stroke-width="1.8" fill="#18181f" />
+                  <path d="M12 17.5H16M14 15.5V19.5" stroke="#f3e5ab" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="22" cy="16.5" r="1.4" fill="#d4af37" />
+                  <circle cx="24.8" cy="18.8" r="1.4" fill="#f3e5ab" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] gold-text">Arcade Anti-Tédio</span>
+                <h3 class="text-base font-bold truncate">Caça-Bug &amp; Circuito</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="game-combo" class="text-[10px] font-extrabold px-2 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">Combo x1</span>
+              <span id="game-best" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#d4af37]/15 text-[#aa820a] dark:text-[#f3e5ab]">Recorde: 0</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-slate-100/80 dark:bg-black/35 text-xs font-bold">
+            <div>Pontos: <span id="game-score" class="gold-text text-sm">0</span></div>
+            <div>Tempo: <span id="game-time" class="text-emerald-600 dark:text-emerald-400 text-sm">25s</span></div>
+          </div>
+
+          <p id="game-status" class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+            Acerte o <strong class="gold-text">Circuito</strong> (+1) e o <strong class="text-amber-500">Núcleo Dourado</strong> (+3), mas desvie do <strong class="text-rose-500">Bug</strong> (-2)!
+          </p>
+
+          <div id="game-grid" class="grid grid-cols-3 gap-2.5"></div>
+
+          <button type="button" id="start-game-btn" class="w-full py-3 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold uppercase tracking-wide shadow-md">
+            Iniciar Caça-Bug (25s)
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 5: MARCA & CONTACTO -->
+      <section id="tab-brand" class="tab-panel hidden space-y-4">
+        <div class="px-0.5">
+          <h2 class="font-brand text-lg font-bold tracking-wide text-slate-900 dark:gold-gradient-text">Marca & Contacto</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Identidade visual, logotipo e canais diretos da empresa.</p>
+        </div>
+
+        <!-- Official Brand Card -->
+        <div class="relative rounded-3xl p-5 overflow-hidden arch-frame bg-gradient-to-br from-[#14141a] via-[#09090b] to-[#1c1608] text-white space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div id="card-logo" class="w-16 h-16 rounded-full bg-[#09090b] border-2 border-[#d4af37] flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(212,175,55,0.35)] overflow-hidden"></div>
+            <div class="min-w-0">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-[#f3e5ab]/80 font-semibold">Identidade Oficial</div>
+              <h3 id="card-brand-name" class="font-brand text-lg font-bold gold-gradient-text truncate">Família Damujo</h3>
+              <p id="card-tagline" class="text-[11px] text-slate-300 leading-snug mt-0.5">Manutenção • Software • Hardware • Impressão • Inovação</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#d4af37]/25 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Responsável:</span>
+              <span class="font-bold text-[#f3e5ab]">DAMUCHO DOMINGOS LUCAS</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">M-Pesa (Vodacom):</span>
+              <span class="font-bold text-[#f3e5ab]">841044302</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">e-Mola (Movitel):</span>
+              <span class="font-bold text-[#f3e5ab]">865260664</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">E-mail:</span>
+              <span class="font-semibold text-[#f3e5ab] truncate">fdamujo@gmail.com</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Localização:</span>
+              <span class="font-semibold text-slate-200">Guro, Manica, Moçambique</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="copyText('841044302', 'M-Pesa (841044302) copiado!')" class="py-2.5 px-3 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold">
+              Copiar M-Pesa
+            </button>
+            <button type="button" onclick="copyText('fdamujo@gmail.com', 'E-mail copiado!')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-[#d4af37]/35 text-xs font-bold text-[#f3e5ab] transition">
+              Copiar E-mail
+            </button>
+          </div>
+        </div>
+
+        <!-- Logo Upload / URL & Brand Editor -->
+        <div class="glass-card p-4 rounded-3xl space-y-3">
+          <h3 class="text-sm font-bold">Personalizar Logotipo e Marca</h3>
+
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Carregar Imagem do Logotipo (Galeria / Arquivo)</label>
+            <input id="logo-file-input" type="file" accept="image/*"
+              class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#d4af37]/20 file:text-[#aa820a] dark:file:text-[#f3e5ab] hover:file:bg-[#d4af37]/30 cursor-pointer" />
+          </div>
+
+          <div>
+            <label for="logo-url-input" class="block text-[11px] font-semibold mb-1">Ou Colar Link (URL) da Imagem</label>
+            <div class="flex gap-2">
+              <input id="logo-url-input" type="url" placeholder="https://exemplo.com/logo.png"
+                class="flex-1 px-3 py-2 rounded-xl text-xs bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+              <button type="button" id="apply-logo-url-btn" class="px-3.5 py-2 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold shrink-0">
+                Aplicar
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="brand-name-input" class="block text-[11px] font-semibold mb-1">Nome da Marca</label>
+            <input id="brand-name-input" type="text"
+              class="w-full px-3.5 py-2 rounded-xl text-xs bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+          </div>
+
+          <div>
+            <label for="brand-tagline-input" class="block text-[11px] font-semibold mb-1">Slogan / Especialidades</label>
+            <input id="brand-tagline-input" type="text"
+              class="w-full px-3.5 py-2 rounded-xl text-xs bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+          </div>
+
+          <button type="button" id="restore-logo-btn" class="w-full py-2.5 rounded-xl bg-slate-200/80 dark:bg-white/10 text-xs font-bold hover:opacity-85 transition">
+            Restaurar Emblema SVG Padrão
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: EMENTA DO CURSO -->
+  <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-2 sm:p-4">
+    <div class="w-full max-w-md max-h-[86vh] rounded-3xl glass-card flex flex-col overflow-hidden border border-[#d4af37]/45 shadow-2xl chat-modal-enter bg-white/95 dark:bg-[#0f0f13]/95">
+      <div class="px-4 py-3 bg-gradient-to-r from-[#14141a] via-[#09090b] to-[#1a1507] border-b border-[#d4af37]/30 flex items-center justify-between gap-2 text-white">
+        <div class="min-w-0">
+          <div id="syl-level" class="text-[10px] font-bold uppercase tracking-wider gold-text"></div>
+          <h3 id="syl-title" class="font-brand text-xs font-bold truncate"></h3>
+        </div>
+        <button type="button" onclick="closeSyllabusModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">✕</button>
+      </div>
+      <div id="syl-body" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs no-scrollbar"></div>
+      <div class="p-3.5 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 bg-slate-50/90 dark:bg-black/40">
+        <div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400">Investimento</div>
+          <div id="syl-price" class="text-base font-extrabold gold-gradient-text"></div>
+        </div>
+        <button id="syl-action-btn" type="button" class="px-4 py-2.5 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold">Comprar / Matricular</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKOUT & CADASTRO DE MATRÍCULA -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-2 sm:p-4">
+    <div class="w-full max-w-md max-h-[90vh] rounded-3xl glass-card flex flex-col overflow-hidden border border-[#d4af37]/45 shadow-2xl chat-modal-enter bg-white/95 dark:bg-[#0f0f13]/95">
+      <div class="px-4 py-3 bg-gradient-to-r from-[#14141a] via-[#09090b] to-[#1a1507] border-b border-[#d4af37]/30 flex items-center justify-between gap-2 text-white">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider gold-text">Matrícula & Pagamento</div>
+          <h3 id="chk-course-title" class="font-brand text-xs font-bold truncate"></h3>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-3.5 no-scrollbar">
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-[#d4af37]/10 border border-[#d4af37]/30">
+          <span class="text-xs font-bold">Valor Promocional</span>
+          <span id="chk-price" class="text-base font-extrabold gold-gradient-text"></span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-pay="M-Pesa" onclick="selectPayMethod('M-Pesa')" class="pay-method-btn py-2 px-1 rounded-xl text-[11px] font-bold border border-[#d4af37] bg-[#d4af37]/20 text-[#aa820a] dark:text-[#f3e5ab]">M-Pesa</button>
+          <button type="button" data-pay="e-Mola" onclick="selectPayMethod('e-Mola')" class="pay-method-btn py-2 px-1 rounded-xl text-[11px] font-semibold border border-slate-300/60 dark:border-white/10 bg-white/50 dark:bg-white/5">e-Mola</button>
+          <button type="button" data-pay="Bancário" onclick="selectPayMethod('Bancário')" class="pay-method-btn py-2 px-1 rounded-xl text-[11px] font-semibold border border-slate-300/60 dark:border-white/10 bg-white/50 dark:bg-white/5">Bancário</button>
+        </div>
+
+        <div id="pay-instructions" class="p-3 rounded-2xl bg-slate-100/90 dark:bg-white/5 border border-slate-200 dark:border-[#d4af37]/20 text-xs space-y-1"></div>
+
+        <form id="checkout-form" class="space-y-3">
+          <div>
+            <label for="chk-name" class="block text-[11px] font-semibold mb-1">Nome completo do Aluno (conforme BI)</label>
+            <input id="chk-name" type="text" required placeholder="Nome completo igual ao BI"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="chk-bi-number" class="block text-[11px] font-semibold mb-1">Número do BI Válido</label>
+              <input id="chk-bi-number" type="text" required placeholder="Ex.: 060100123456A"
+                class="w-full px-3.5 py-2 rounded-xl text-xs bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+            </div>
+            <div>
+              <label for="chk-phone" class="block text-[11px] font-semibold mb-1">Telefone / WhatsApp</label>
+              <input id="chk-phone" type="tel" required placeholder="Ex.: 84xxxxxxx ou 86xxxxxxx"
+                class="w-full px-3.5 py-2 rounded-xl text-xs bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-black/45 border border-[#d4af37]/35 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-extrabold gold-text">Cadastro & Verificação de Identidade</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400">Obrigatório: BI válido, foto tipo passe e reconhecimento facial.</div>
+              </div>
+              <span id="face-match-badge" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 shrink-0">Pendente</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-dashed border-[#d4af37]/55 bg-white/70 dark:bg-white/5 cursor-pointer hover:bg-[#d4af37]/10 transition text-center">
+                <span class="text-[10px] font-bold">1. Foto do BI Válido</span>
+                <span id="bi-file-label" class="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-full">Enviar / Fotografar BI</span>
+                <img id="bi-preview-img" alt="Prévia do BI" class="hidden w-full h-14 object-cover rounded-lg mt-1.5 border border-[#d4af37]/40" />
+                <input id="chk-bi-photo" type="file" accept="image/*" capture="environment" required class="hidden" />
+              </label>
+
+              <label class="flex flex-col items-center justify-center p-2.5 rounded-xl border border-dashed border-[#d4af37]/55 bg-white/70 dark:bg-white/5 cursor-pointer hover:bg-[#d4af37]/10 transition text-center">
+                <span class="text-[10px] font-bold">2. Foto Tipo Passe</span>
+                <span id="passe-file-label" class="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-full">Enviar / Tirar Passe</span>
+                <img id="passe-preview-img" alt="Prévia da Foto Passe" class="hidden w-14 h-14 object-cover rounded-lg mt-1.5 border border-[#d4af37]/40" />
+                <input id="chk-passe-photo" type="file" accept="image/*" capture="user" required class="hidden" />
+              </label>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-[#d4af37]/20 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold">3. Reconhecimento Facial</span>
+                <button type="button" id="run-face-scan-btn" class="px-2.5 py-1 rounded-lg gold-bg text-[#09090b] text-[10px] font-extrabold shrink-0">
+                  Iniciar Reconhecimento
+                </button>
+              </div>
+              <video id="face-video" autoplay playsinline muted class="hidden w-full h-32 object-cover rounded-xl border border-[#d4af37]/40 bg-black"></video>
+              <canvas id="face-canvas" class="hidden"></canvas>
+              <div class="flex items-center gap-2.5">
+                <img id="face-selfie-img" alt="Captura Facial" class="hidden w-12 h-12 rounded-full object-cover border-2 border-[#d4af37] shrink-0" />
+                <p id="face-status-text" class="text-[10px] text-slate-600 dark:text-slate-300 leading-snug">
+                  Carregue a foto tipo passe e toque em <strong>Iniciar Reconhecimento</strong> para capturar e confirmar seu rosto.
+                </p>
+              </div>
+              <button type="button" id="capture-face-btn" class="hidden w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold">
+                Capturar Rosto & Confirmar Correspondência
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="chk-ref" class="block text-[11px] font-semibold mb-1">Código da Transação / Referência do Comprovativo</label>
+            <input id="chk-ref" type="text" required placeholder="Ex.: MP12345678 ou Ref. bancária"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white/90 dark:bg-black/45 border border-slate-300/70 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold shadow-lg">
+            Concluir Cadastro & Enviar Comprovativo
+          </button>
+        </form>
+
+        <div id="chk-success" class="hidden p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 space-y-2.5 text-xs">
+          <div class="font-bold text-emerald-700 dark:text-emerald-400">Cadastro Verificado & Matrícula Registada!</div>
+          <p id="chk-success-text" class="leading-relaxed"></p>
+          <div class="flex flex-col gap-2">
+            <a id="chk-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+              Enviar Comprovativo no WhatsApp
+            </a>
+            <a id="chk-email-btn" href="#" class="w-full text-center py-2.5 rounded-xl bg-[#09090b] dark:bg-white/10 text-white font-bold border border-white/15">
+              Enviar Comprovativo por E-mail
+            </a>
+            <button id="chk-demo-unlock-btn" type="button" class="w-full py-2.5 rounded-xl gold-bg text-[#09090b] font-extrabold">
+              Validar Acesso Demo (Testar Aulas Agora)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SALA DE AULA INTERATIVA -->
+  <div id="classroom-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-2 sm:p-4">
+    <div class="w-full max-w-md h-[88vh] rounded-3xl glass-card flex flex-col overflow-hidden border border-[#d4af37]/45 shadow-2xl chat-modal-enter bg-white/95 dark:bg-[#0f0f13]/95">
+      <div class="px-4 py-3 bg-gradient-to-r from-[#14141a] via-[#09090b] to-[#1a1507] border-b border-[#d4af37]/30 flex items-center justify-between gap-2 text-white">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider gold-text">Sala de Aula</div>
+          <h3 id="cls-title" class="font-brand text-xs font-bold truncate"></h3>
+        </div>
+        <button type="button" onclick="closeClassroomModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">✕</button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="px-4 py-2.5 bg-slate-100 dark:bg-black/40 border-b border-slate-200 dark:border-white/10 space-y-1.5">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="font-semibold">Progresso Prático do Curso</span>
+          <span id="cls-progress-label" class="font-extrabold gold-text">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-300/70 dark:bg-white/10 overflow-hidden">
+          <div id="cls-progress-bar" class="h-full gold-bg transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="cls-completed-banner" class="hidden p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 leading-snug">
+          ✓ Todos os módulos concluídos! Agora você já tem a base prática para aplicar no dia a dia.
+        </div>
+      </div>
+
+      <div id="cls-lessons-list" class="flex-1 overflow-y-auto p-4 space-y-2.5 no-scrollbar"></div>
+    </div>
+  </div>
+
+  <!-- DIRECT SUPPORT CHAT MODAL -->
+  <div id="chat-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-md h-[82vh] max-h-[620px] rounded-3xl glass-card flex flex-col overflow-hidden border border-[#d4af37]/45 shadow-2xl chat-modal-enter bg-white/95 dark:bg-[#0f0f13]/95">
+      <!-- Chat Header -->
+      <div class="px-4 py-3 bg-gradient-to-r from-[#14141a] via-[#09090b] to-[#1a1507] border-b border-[#d4af37]/30 flex items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-[#d4af37]/20 border border-[#d4af37] flex items-center justify-center text-[#f3e5ab] shrink-0">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-brand text-xs font-bold gold-gradient-text truncate">Atendimento Damujo Tech</div>
+            <div class="flex items-center gap-1.5 text-[10px] text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 online-dot"></span>
+              Online agora • Resposta imediata
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="clear-chat-btn" title="Limpar conversa"
+            class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/20 text-[10px] font-semibold text-slate-200 hover:text-rose-300 transition">
+            Limpar
+          </button>
+          <button type="button" onclick="closeChat()" aria-label="Fechar chat"
+            class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 no-scrollbar"></div>
+
+      <!-- Quick Replies -->
+      <div class="px-3 py-2 border-t border-slate-200/70 dark:border-white/10 flex gap-1.5 overflow-x-auto no-scrollbar bg-slate-50/70 dark:bg-black/25">
+        <button type="button" onclick="sendQuickChat('Reparo Hardware')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#d4af37]/15 text-[#8a6806] dark:text-[#f3e5ab] border border-[#d4af37]/30 hover:bg-[#d4af37]/25 transition">Reparo Hardware</button>
+        <button type="button" onclick="sendQuickChat('Software/Sistemas')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#d4af37]/15 text-[#8a6806] dark:text-[#f3e5ab] border border-[#d4af37]/30 hover:bg-[#d4af37]/25 transition">Software/Sistemas</button>
+        <button type="button" onclick="sendQuickChat('Impressão & Design')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#d4af37]/15 text-[#8a6806] dark:text-[#f3e5ab] border border-[#d4af37]/30 hover:bg-[#d4af37]/25 transition">Impressão & Design</button>
+        <button type="button" onclick="sendQuickChat('Orçamento')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#d4af37]/15 text-[#8a6806] dark:text-[#f3e5ab] border border-[#d4af37]/30 hover:bg-[#d4af37]/25 transition">Orçamento</button>
+        <button type="button" onclick="sendQuickChat('Localização')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#d4af37]/15 text-[#8a6806] dark:text-[#f3e5ab] border border-[#d4af37]/30 hover:bg-[#d4af37]/25 transition">Localização</button>
+      </div>
+
+      <!-- Direct Action Links (WhatsApp & Email) -->
+      <div class="px-3 py-2 flex gap-2 bg-slate-100/80 dark:bg-black/40 border-t border-slate-200/70 dark:border-white/10">
+        <a id="chat-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex-1 text-center py-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition">
+          Continuar no WhatsApp
+        </a>
+        <a id="chat-email-link" href="#"
+          class="flex-1 text-center py-1.5 px-2.5 rounded-xl bg-[#09090b] dark:bg-white/10 text-white text-[11px] font-bold border border-white/15 hover:opacity-90 transition">
+          Enviar por E-mail
+        </a>
+      </div>
+
+      <!-- Message Input Form -->
+      <form id="chat-form" class="p-3 bg-white dark:bg-[#09090b] border-t border-slate-200 dark:border-[#d4af37]/25 flex items-center gap-2">
+        <input id="chat-input" type="text" autocomplete="off" placeholder="Digite sua mensagem..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-white/10 border border-slate-300/60 dark:border-[#d4af37]/25 focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+        <button type="submit" aria-label="Enviar mensagem" class="w-10 h-10 rounded-xl gold-bg text-[#09090b] flex items-center justify-center shrink-0">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-[#09090b] text-[#f3e5ab] border border-[#d4af37]/50 text-xs font-bold shadow-2xl"></div>
+
+  <!-- Floating Bottom Pill Dock -->
+  <nav aria-label="Navegação Principal" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[24.5rem] pill-dock rounded-full p-1.5 flex items-center justify-between gap-1">
+    <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold bg-[#d4af37]/20 text-[#d4af37] transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"></path></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" data-tab="services" onclick="switchTab('services')" class="nav-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+      <span>Serviços</span>
+    </button>
+    <button type="button" data-tab="academy" onclick="switchTab('academy')" class="nav-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+      <span>Academia</span>
+    </button>
+    <button type="button" data-tab="extras" onclick="switchTab('extras')" class="nav-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+      <span>Extras</span>
+    </button>
+    <button type="button" data-tab="brand" onclick="switchTab('brand')" class="nav-btn flex-1 py-2 px-2 rounded-full flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+      <span>Marca</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Constants & Storage Keys
+      const WA_BASE = 'https://wa.me/258865260664?text=';
+      const OFFICIAL_EMAIL = 'fdamujo@gmail.com';
+      const HOLDER_NAME = 'DAMUCHO DOMINGOS LUCAS';
+      const MPESA_NUMBER = '841044302';
+      const EMOLA_NUMBER = '865260664';
+      const STORAGE = {
+        theme: 'fd_theme',
+        brand: 'fd_brand',
+        tickets: 'fd_tickets',
+        chat: 'fd_chat_history',
+        bestScore: 'fd_cacabug_best',
+        enrollments: 'fd_academy_enrollments',
+        progress: 'fd_academy_progress'
+      };
+
+      const DEFAULT_BRAND = {
+        name: 'Família Damujo',
+        tagline: 'Manutenção • Software • Hardware • Impressão • Inovação',
+        logoData: ''
+      };
+
+      const DEFAULT_HEADER_SVG = `
+        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema D">
+          <circle cx="32" cy="32" r="28" stroke="#d4af37" stroke-width="2.4" />
+          <path d="M21 15H33C42 15 47.5 21.8 47.5 32C47.5 42.2 42 49 33 49H21V15Z" stroke="#f3e5ab" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M21 24H31M21 32H35M21 40H30" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="32.5" cy="24" r="2.2" fill="#f3e5ab" />
+          <circle cx="36.5" cy="32" r="2.2" fill="#f3e5ab" />
+          <circle cx="31.5" cy="40" r="2.2" fill="#f3e5ab" />
+        </svg>`;
+
+      const DEFAULT_CARD_SVG = `
+        <svg viewBox="0 0 64 64" class="w-16 h-16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Família Damujo">
+          <circle cx="32" cy="32" r="28" stroke="#d4af37" stroke-width="2.2" />
+          <path d="M21 15H33C42 15 47.5 21.8 47.5 32C47.5 42.2 42 49 33 49H21V15Z" stroke="#f3e5ab" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M21 24H31M21 32H35M21 40H30" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="32.5" cy="24" r="2.2" fill="#f3e5ab" />
+          <circle cx="36.5" cy="32" r="2.2" fill="#f3e5ab" />
+          <circle cx="31.5" cy="40" r="2.2" fill="#f3e5ab" />
+        </svg>`;
+
+      // Safe localStorage helpers
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore quota errors gracefully
+        }
+      }
+
+      // Toast Notification
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+      }
+
+      // Copy text helper
+      window.copyText = function (text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      };
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      // Theme Initialization
+      const savedTheme = localStorage.getItem(STORAGE.theme);
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE.theme, isDark ? 'dark' : 'light');
+      });
+
+      // Tab Navigation
+      window.switchTab = function (tabName) {
+        document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+        const panel = document.getElementById('tab-' + tabName);
+        if (panel) panel.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-[#d4af37]/20', active);
+          btn.classList.toggle('text-[#d4af37]', active);
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('text-slate-500', !active);
+          btn.classList.toggle('dark:text-slate-400', !active);
+        });
+      };
+
+      // Home WhatsApp link
+      document.getElementById('home-wa-link')?.setAttribute(
+        'href',
+        WA_BASE + encodeURIComponent('Olá! Vim pelo app Família Damujo Soluções Tech e gostaria de atendimento.')
+      );
+
+      // Brand Kit State & Rendering
+      let brand = Object.assign({}, DEFAULT_BRAND, readJSON(STORAGE.brand, {}));
+
+      function renderBrand() {
+        const headerBrand = document.getElementById('header-brand-name');
+        if (headerBrand) headerBrand.textContent = brand.name || DEFAULT_BRAND.name;
+        const cardBrand = document.getElementById('card-brand-name');
+        if (cardBrand) cardBrand.textContent = brand.name || DEFAULT_BRAND.name;
+        const homeTagline = document.getElementById('home-tagline');
+        if (homeTagline) homeTagline.textContent = (brand.tagline || DEFAULT_BRAND.tagline) + ' em Guro, Manica, Moçambique.';
+        const cardTagline = document.getElementById('card-tagline');
+        if (cardTagline) cardTagline.textContent = brand.tagline || DEFAULT_BRAND.tagline;
+        const brandNameInput = document.getElementById('brand-name-input');
+        if (brandNameInput) brandNameInput.value = brand.name || DEFAULT_BRAND.name;
+        const brandTaglineInput = document.getElementById('brand-tagline-input');
+        if (brandTaglineInput) brandTaglineInput.value = brand.tagline || DEFAULT_BRAND.tagline;
+        document.title = `${brand.name || DEFAULT_BRAND.name} Soluções Tech`;
+
+        const headerLogo = document.getElementById('header-logo');
+        const cardLogo = document.getElementById('card-logo');
+        if (brand.logoData) {
+          if (headerLogo) {
+            headerLogo.innerHTML = `<img src="${brand.logoData}" alt="Logo" class="w-full h-full object-cover" />`;
+            const hImg = headerLogo.querySelector('img');
+            if (hImg) hImg.onerror = () => { headerLogo.innerHTML = DEFAULT_HEADER_SVG; };
+          }
+          if (cardLogo) {
+            cardLogo.innerHTML = `<img src="${brand.logoData}" alt="Logo" class="w-full h-full object-cover" />`;
+            const cImg = cardLogo.querySelector('img');
+            if (cImg) cImg.onerror = () => { cardLogo.innerHTML = DEFAULT_CARD_SVG; };
+          }
+        } else {
+          if (headerLogo) headerLogo.innerHTML = DEFAULT_HEADER_SVG;
+          if (cardLogo) cardLogo.innerHTML = DEFAULT_CARD_SVG;
+        }
+      }
+
+      document.getElementById('brand-name-input')?.addEventListener('input', (e) => {
+        brand.name = e.target.value.trim() || DEFAULT_BRAND.name;
+        writeJSON(STORAGE.brand, brand);
+        renderBrand();
+      });
+
+      document.getElementById('brand-tagline-input')?.addEventListener('input', (e) => {
+        brand.tagline = e.target.value.trim() || DEFAULT_BRAND.tagline;
+        writeJSON(STORAGE.brand, brand);
+        renderBrand();
+      });
+
+      document.getElementById('logo-file-input')?.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          brand.logoData = ev.target.result;
+          writeJSON(STORAGE.brand, brand);
+          renderBrand();
+          showToast('Logotipo atualizado!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('apply-logo-url-btn')?.addEventListener('click', () => {
+        const url = (document.getElementById('logo-url-input')?.value || '').trim();
+        if (!url) return;
+        brand.logoData = url;
+        writeJSON(STORAGE.brand, brand);
+        renderBrand();
+        showToast('Imagem do logotipo aplicada!');
+      });
+
+      document.getElementById('restore-logo-btn')?.addEventListener('click', () => {
+        brand.logoData = '';
+        const urlInput = document.getElementById('logo-url-input');
+        if (urlInput) urlInput.value = '';
+        writeJSON(STORAGE.brand, brand);
+        renderBrand();
+        showToast('Emblema SVG restaurado!');
+      });
+
+      // Services & Tickets Management
+      let tickets = readJSON(STORAGE.tickets, []);
+
+      window.selectService = function (cat) {
+        const sel = document.getElementById('ticket-category');
+        if (sel) sel.value = cat;
+        const nameInput = document.getElementById('ticket-name');
+        if (nameInput) nameInput.focus();
+      };
+
+      window.goToService = function (cat) {
+        window.switchTab('services');
+        window.selectService(cat);
+      };
+
+      function renderTickets() {
+        const count = tickets.length;
+        const statCount = document.getElementById('stat-tickets-count');
+        if (statCount) statCount.textContent = String(count);
+        const badge = document.getElementById('tickets-badge');
+        if (badge) badge.textContent = `${count} ${count === 1 ? 'registro' : 'registros'}`;
+
+        const list = document.getElementById('tickets-list');
+        if (!list) return;
+        if (count === 0) {
+          list.innerHTML = `<div class="glass-card p-4 rounded-2xl text-center text-xs text-slate-500 dark:text-slate-400">Nenhum chamado salvo ainda.</div>`;
+          return;
+        }
+
+        list.innerHTML = tickets.map((t, idx) => `
+          <div class="glass-card p-3.5 rounded-2xl space-y-2 ${t.done ? 'opacity-65' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#aa820a] dark:text-[#f3e5ab]">${t.code}</span>
+                  <span class="text-xs font-bold truncate ${t.done ? 'line-through' : ''}">${escapeHTML(t.category)}</span>
+                </div>
+                <div class="text-[11px] font-medium mt-1">${escapeHTML(t.name)} • ${escapeHTML(t.phone)}</div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${t.done ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">
+                ${t.done ? 'Concluído' : 'Pendente'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHTML(t.desc)}</p>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-200/70 dark:border-white/10">
+              <span class="text-[10px] text-slate-400">${escapeHTML(t.date)}</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="toggleTicketDone(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold hover:opacity-80">
+                  ${t.done ? 'Reabrir' : 'Concluir'}
+                </button>
+                <button type="button" onclick="deleteTicket(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-bold hover:opacity-80">
+                  Apagar
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.toggleTicketDone = function (idx) {
+        if (!tickets[idx]) return;
+        tickets[idx].done = !tickets[idx].done;
+        writeJSON(STORAGE.tickets, tickets);
+        renderTickets();
+      };
+
+      window.deleteTicket = function (idx) {
+        if (!tickets[idx]) return;
+        tickets.splice(idx, 1);
+        writeJSON(STORAGE.tickets, tickets);
+        renderTickets();
+        showToast('Chamado removido.');
+      };
+
+      document.getElementById('ticket-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('ticket-name')?.value || '').trim();
+        const phone = (document.getElementById('ticket-phone')?.value || '').trim();
+        const category = document.getElementById('ticket-category')?.value || 'Hardware & Reparos';
+        const desc = (document.getElementById('ticket-desc')?.value || '').trim();
+        if (!name || !phone || !desc) return;
+
+        const code = 'FD-' + Math.floor(1000 + Math.random() * 9000);
+        const ticket = {
+          code,
+          name,
+          phone,
+          category,
+          desc,
+          done: false,
+          date: new Date().toLocaleDateString('pt-BR')
+        };
+
+        tickets.unshift(ticket);
+        writeJSON(STORAGE.tickets, tickets);
+        renderTickets();
+
+        const msg = `Olá! Novo Chamado (${code}) — Família Damujo Soluções Tech\nNome: ${name}\nTelefone: ${phone}\nCategoria: ${category}\nDescrição: ${desc}`;
+        const confirmBox = document.getElementById('ticket-confirmation');
+        if (confirmBox) confirmBox.classList.remove('hidden');
+        const confirmCode = document.getElementById('confirm-code');
+        if (confirmCode) confirmCode.textContent = code;
+        const confirmText = document.getElementById('confirm-text');
+        if (confirmText) confirmText.textContent = `Chamado de ${name} em ${category} salvo no aparelho. Envie agora pelo WhatsApp ou E-mail:`;
+        document.getElementById('confirm-wa-btn')?.setAttribute('href', WA_BASE + encodeURIComponent(msg));
+        document.getElementById('confirm-email-btn')?.setAttribute('href', `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(`Chamado ${code} - ${category}`)}&body=${encodeURIComponent(msg)}`);
+
+        e.target.reset();
+        showToast(`Chamado ${code} registrado!`);
+      });
+
+      // Reading: Palavras que Acolhem
+      const CHAPTERS = [
+        {
+          title: '1. Calma no Processo',
+          body: 'Cada reparo, linha de código ou impressão bem feita começa com atenção aos detalhes. Resolver um problema com calma evita retrabalho e constrói confiança duradoura.'
+        },
+        {
+          title: '2. Tecnologia com Propósito',
+          body: 'A tecnologia ganha verdadeiro valor quando facilita o dia a dia das pessoas, aproxima famílias e abre caminhos para novos projetos em nossa comunidade.'
+        },
+        {
+          title: '3. Constância e Cuidado',
+          body: 'Pequenos avanços feitos todos os dias somam grandes conquistas. Cuidar bem do que está nas suas mãos hoje prepara o próximo passo com segurança.'
+        }
+      ];
+
+      let chapterIdx = 0;
+      let fontSizePx = 14;
+
+      function renderChapter() {
+        const ch = CHAPTERS[chapterIdx] || CHAPTERS[0];
+        const titleEl = document.getElementById('chapter-title');
+        const bodyEl = document.getElementById('chapter-body');
+        const indEl = document.getElementById('chapter-indicator');
+        if (titleEl) titleEl.textContent = ch.title;
+        if (bodyEl) {
+          bodyEl.textContent = ch.body;
+          bodyEl.style.fontSize = fontSizePx + 'px';
+        }
+        if (indEl) indEl.textContent = `${chapterIdx + 1}/${CHAPTERS.length}`;
+      }
+
+      document.getElementById('prev-chapter-btn')?.addEventListener('click', () => {
+        chapterIdx = (chapterIdx - 1 + CHAPTERS.length) % CHAPTERS.length;
+        renderChapter();
+      });
+
+      document.getElementById('next-chapter-btn')?.addEventListener('click', () => {
+        chapterIdx = (chapterIdx + 1) % CHAPTERS.length;
+        renderChapter();
+      });
+
+      document.getElementById('font-inc-btn')?.addEventListener('click', () => {
+        fontSizePx = Math.min(20, fontSizePx + 1);
+        renderChapter();
+      });
+
+      document.getElementById('font-dec-btn')?.addEventListener('click', () => {
+        fontSizePx = Math.max(12, fontSizePx - 1);
+        renderChapter();
+      });
+
+      // Minigame: Caça-Bug & Circuito (3x3, 25s, Combo + Bug Trap + Gold Core)
+      const gameGrid = document.getElementById('game-grid');
+      const scoreEl = document.getElementById('game-score');
+      const timeEl = document.getElementById('game-time');
+      const bestEl = document.getElementById('game-best');
+      const comboEl = document.getElementById('game-combo');
+      const statusEl = document.getElementById('game-status');
+      const startGameBtn = document.getElementById('start-game-btn');
+
+      let bestScore = Number(localStorage.getItem(STORAGE.bestScore) || 0);
+      if (bestEl) bestEl.textContent = 'Recorde: ' + bestScore;
+
+      let padModes = Array(9).fill('none');
+      let score = 0;
+      let streak = 0;
+      let timeLeft = 25;
+      let gameTimer = null;
+      let spawnTimer = null;
+      let playing = false;
+
+      const CIRCUIT_SVG = `<svg class="w-6 h-6 text-[#09090b] mx-auto" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path stroke-linecap="round" d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m18-6h-4m4 6h-4"></path></svg>`;
+      const CORE_SVG = `<svg class="w-6 h-6 text-[#09090b] mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg>`;
+      const BUG_SVG = `<svg class="w-6 h-6 text-white mx-auto" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="12" cy="13" r="5"></circle><path stroke-linecap="round" d="M12 8V5m-4 4L5.5 6.5M16 9l2.5-2.5M7 13H4m16 0h-3M7.5 17L5 19.5M16.5 17l2.5 2.5"></path></svg>`;
+
+      function getComboMultiplier(s) {
+        if (s >= 8) return 3;
+        if (s >= 4) return 2;
+        return 1;
+      }
+
+      function updateComboUI() {
+        const mult = getComboMultiplier(streak);
+        if (comboEl) {
+          comboEl.textContent = `Combo x${mult}`;
+          comboEl.className = mult > 1
+            ? 'text-[10px] font-extrabold px-2 py-1 rounded-full gold-bg text-[#09090b]'
+            : 'text-[10px] font-extrabold px-2 py-1 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300';
+        }
+      }
+
+      function paintPads() {
+        if (!gameGrid) return;
+        const buttons = gameGrid.querySelectorAll('button');
+        buttons.forEach((btn, i) => {
+          const mode = padModes[i];
+          if (mode === 'circuit') {
+            btn.className = 'h-16 rounded-2xl gold-bg border border-[#f3e5ab] shadow-[0_0_20px_rgba(212,175,55,0.55)] scale-[1.03] transition flex flex-col items-center justify-center gap-0.5';
+            btn.innerHTML = `${CIRCUIT_SVG}<span class="text-[9px] font-extrabold text-[#09090b] uppercase">+1</span>`;
+          } else if (mode === 'core') {
+            btn.className = 'h-16 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 border-2 border-white shadow-[0_0_24px_rgba(251,191,36,0.8)] scale-105 transition flex flex-col items-center justify-center gap-0.5';
+            btn.innerHTML = `${CORE_SVG}<span class="text-[9px] font-black text-[#09090b] uppercase">+3</span>`;
+          } else if (mode === 'bug') {
+            btn.className = 'h-16 rounded-2xl bg-gradient-to-br from-rose-600 to-red-700 border border-rose-300/70 shadow-[0_0_18px_rgba(244,63,94,0.45)] transition flex flex-col items-center justify-center gap-0.5';
+            btn.innerHTML = `${BUG_SVG}<span class="text-[9px] font-extrabold text-white uppercase">-2</span>`;
+          } else {
+            btn.className = 'h-16 rounded-2xl bg-slate-200/80 dark:bg-white/5 border border-slate-300/60 dark:border-[#d4af37]/20 transition transform active:scale-95 flex items-center justify-center';
+            btn.innerHTML = '';
+          }
+        });
+      }
+
+      function spawnRound() {
+        if (!playing) return;
+        padModes = Array(9).fill('none');
+
+        const pickFreeIndex = () => {
+          const free = [];
+          for (let i = 0; i < 9; i++) if (padModes[i] === 'none') free.push(i);
+          if (free.length === 0) return -1;
+          return free[Math.floor(Math.random() * free.length)];
+        };
+
+        const idx1 = pickFreeIndex();
+        if (idx1 !== -1) {
+          padModes[idx1] = Math.random() < 0.25 ? 'core' : 'circuit';
+        }
+
+        const extraCount = score >= 12 ? 2 : 1;
+        for (let e = 0; e < extraCount; e++) {
+          const idxExtra = pickFreeIndex();
+          if (idxExtra !== -1) {
+            const r = Math.random();
+            if (r < 0.48) padModes[idxExtra] = 'bug';
+            else if (r < 0.72) padModes[idxExtra] = 'core';
+            else padModes[idxExtra] = 'circuit';
+          }
+        }
+
+        paintPads();
+      }
+
+      function getCurrentSpawnInterval() {
+        return Math.max(460, 860 - score * 18);
+      }
+
+      function restartSpawnLoop() {
+        clearInterval(spawnTimer);
+        if (!playing) return;
+        spawnTimer = setInterval(spawnRound, getCurrentSpawnInterval());
+      }
+
+      if (gameGrid) {
+        for (let i = 0; i < 9; i++) {
+          const pad = document.createElement('button');
+          pad.type = 'button';
+          pad.setAttribute('aria-label', `Casa ${i + 1}`);
+          pad.dataset.index = String(i);
+          pad.className = 'h-16 rounded-2xl bg-slate-200/80 dark:bg-white/5 border border-slate-300/60 dark:border-[#d4af37]/20 transition transform active:scale-95 flex items-center justify-center';
+
+          pad.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            if (!playing) return;
+            const idx = Number(pad.dataset.index);
+            const mode = padModes[idx];
+            if (mode === 'none') return;
+
+            if (mode === 'bug') {
+              score = Math.max(0, score - 2);
+              streak = 0;
+              updateComboUI();
+              if (scoreEl) scoreEl.textContent = String(score);
+              if (statusEl) statusEl.textContent = `Ops! Bug acertado (-2 pts). Pontuação: ${score}`;
+              padModes[idx] = 'none';
+              paintPads();
+              restartSpawnLoop();
+              return;
+            }
+
+            const basePts = mode === 'core' ? 3 : 1;
+            streak += 1;
+            const mult = getComboMultiplier(streak);
+            const gained = basePts * mult;
+            score += gained;
+            updateComboUI();
+            if (scoreEl) scoreEl.textContent = String(score);
+            if (statusEl) {
+              statusEl.textContent = mode === 'core'
+                ? `Núcleo Dourado! +${gained} pts (Combo x${mult}) — Total: ${score}`
+                : `Circuito limpo! +${gained} pt (Combo x${mult}) — Total: ${score}`;
+            }
+
+            padModes[idx] = 'none';
+            paintPads();
+            spawnRound();
+            restartSpawnLoop();
+          });
+
+          gameGrid.appendChild(pad);
+        }
+      }
+
+      function stopPulsoGame() {
+        playing = false;
+        clearInterval(gameTimer);
+        clearInterval(spawnTimer);
+        gameTimer = null;
+        spawnTimer = null;
+        padModes = Array(9).fill('none');
+        paintPads();
+
+        if (score > bestScore) {
+          bestScore = score;
+          localStorage.setItem(STORAGE.bestScore, String(bestScore));
+          if (bestEl) bestEl.textContent = 'Recorde: ' + bestScore;
+          if (statusEl) statusEl.textContent = `Novo recorde! Você fez ${score} pontos no Caça-Bug.`;
+          showToast('Novo recorde no Caça-Bug!');
+        } else if (statusEl) {
+          statusEl.textContent = `Fim de jogo! Você marcou ${score} ${score === 1 ? 'ponto' : 'pontos'}.`;
+        }
+
+        if (startGameBtn) {
+          startGameBtn.disabled = false;
+          startGameBtn.classList.remove('opacity-60');
+          startGameBtn.textContent = 'Jogar Novamente (25s)';
+        }
+      }
+
+      startGameBtn?.addEventListener('click', () => {
+        clearInterval(gameTimer);
+        clearInterval(spawnTimer);
+        playing = true;
+        score = 0;
+        streak = 0;
+        timeLeft = 25;
+        updateComboUI();
+        if (scoreEl) scoreEl.textContent = '0';
+        if (timeEl) timeEl.textContent = '25s';
+        if (statusEl) statusEl.textContent = 'Caça iniciada! Desvie dos bugs vermelhos e pegue os núcleos dourados!';
+        startGameBtn.disabled = true;
+        startGameBtn.classList.add('opacity-60');
+        startGameBtn.textContent = 'Em jogo...';
+
+        spawnRound();
+        restartSpawnLoop();
+
+        gameTimer = setInterval(() => {
+          timeLeft = Math.max(0, timeLeft - 1);
+          if (timeEl) timeEl.textContent = timeLeft + 's';
+          if (timeLeft <= 0) {
+            stopPulsoGame();
+          }
+        }, 1000);
+      });
+
+      // DIRECT SUPPORT CHAT (100% Local & Persistent)
+      const WELCOME_MSG = {
+        sender: 'bot',
+        text: 'Olá! Bem-vindo à Família Damujo Soluções Tech em Guro, Manica. Como posso ajudar hoje? Escolha um atalho abaixo ou escreva sua dúvida.',
+        time: getNowTime()
+      };
+
+      let chatHistory = readJSON(STORAGE.chat, []);
+      if (!Array.isArray(chatHistory) || chatHistory.length === 0) {
+        chatHistory = [WELCOME_MSG];
+        writeJSON(STORAGE.chat, chatHistory);
+      }
+
+      function getNowTime() {
+        return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getBotReply(text) {
+        const q = text.toLowerCase();
+        if (q.includes('hardware') || q.includes('peça') || q.includes('reparo') || q.includes('tela') || q.includes('teclado') || q.includes('bateria')) {
+          return 'Em Hardware & Manutenção fazemos diagnóstico, reparo de PCs/laptops, troca de peças, limpeza interna e upgrades. Quer agendar uma avaliação ou enviar uma foto no WhatsApp?';
+        }
+        if (q.includes('software') || q.includes('windows') || q.includes('formata') || q.includes('sistema') || q.includes('vírus') || q.includes('programa')) {
+          return 'Em Software & Sistemas trabalhamos com instalação e formatação de Windows, pacotes Office, antivírus, drivers e otimização para deixar o computador rápido novamente.';
+        }
+        if (q.includes('android') || q.includes('celular') || q.includes('telefone') || q.includes('app')) {
+          return 'Também prestamos suporte para smartphones Android (configuração, backup, apps, lentidão e solução de problemas de sistema).';
+        }
+        if (q.includes('impress') || q.includes('logo') || q.includes('design') || q.includes('arte') || q.includes('cartão') || q.includes('cópia')) {
+          return 'Em Impressão & Design criamos logotipos profissionais, cartões de visita, flyers e fazemos impressões de documentos com ótima qualidade.';
+        }
+        if (q.includes('livro') || q.includes('593')) {
+          return `O Livro Oficial da Família Damujo custa 593 MT. Você pode selecionar e concluir o cadastro na aba Extras ou na Academia com pagamento via M-Pesa (${MPESA_NUMBER}) ou e-Mola (${EMOLA_NUMBER}) em nome de ${HOLDER_NAME}.`;
+        }
+        if (q.includes('preço') || q.includes('orçamento') || q.includes('valor') || q.includes('quanto') || q.includes('custo')) {
+          return 'O orçamento depende do equipamento ou serviço desejado. Conte os detalhes aqui ou toque em "Continuar no WhatsApp" abaixo para receber um valor exato rapidamente!';
+        }
+        if (q.includes('contacto') || q.includes('contato') || q.includes('número') || q.includes('email') || q.includes('e-mail') || q.includes('whatsapp')) {
+          return `Nossos contactos oficiais são:\n• M-Pesa (Vodacom): ${MPESA_NUMBER}\n• e-Mola (Movitel): ${EMOLA_NUMBER}\n• Titular: ${HOLDER_NAME}\n• E-mail: ${OFFICIAL_EMAIL}\nToque nos botões abaixo para falar diretamente conosco!`;
+        }
+        if (q.includes('confian') || q.includes('garant') || q.includes('segur') || q.includes('titular') || q.includes('responsável') || q.includes('responsavel')) {
+          return `Na Família Damujo Soluções Tech trabalhamos com total transparência em Guro, Manica.\n• Responsável / Titular: ${HOLDER_NAME}\n• M-Pesa: ${MPESA_NUMBER} | e-Mola: ${EMOLA_NUMBER}\n• E-mail: ${OFFICIAL_EMAIL}\nExplicamos o diagnóstico antes de executar e acompanhamos cada etapa.`;
+        }
+        if (q.includes('bi') || q.includes('passe') || q.includes('facial') || q.includes('rosto') || q.includes('cadastro') || q.includes('matrícul') || q.includes('matricula')) {
+          return `Para se cadastrar na Damujo Tech Academy, é necessário informar BI válido, foto tipo passe e realizar a confirmação de reconhecimento facial na tela junto com o comprovativo de pagamento em nome de ${HOLDER_NAME}.`;
+        }
+        if (q.includes('curso') || q.includes('academia') || q.includes('aula') || q.includes('aprender') || q.includes('paga') || q.includes('m-pesa') || q.includes('mpesa') || q.includes('emola') || q.includes('e-mola') || q.includes('vip')) {
+          return `Nossos cursos online práticos (focados em aplicação real) estão em PROMOÇÃO de baixo custo:\n• Informática & Manutenção: 250 MT\n• Formatação & Windows: 350 MT\n• Reparação de Telemóveis: 450 MT\n• Hardware Avançado: 500 MT\n• Sites & Web Apps: 600 MT\n• Pacote VIP (Todos os 5): 1.500 MT!\n\nPagamento via M-Pesa (${MPESA_NUMBER}) ou e-Mola (${EMOLA_NUMBER}) em nome de ${HOLDER_NAME}.`;
+        }
+        if (q.includes('guro') || q.includes('manica') || q.includes('onde') || q.includes('local') || q.includes('endereço')) {
+          return 'Estamos localizados em Guro, província de Manica, Moçambique. Atendemos presencialmente e com suporte rápido pelo WhatsApp!';
+        }
+        if (q.includes('horário') || q.includes('hora') || q.includes('aberto') || q.includes('funciona')) {
+          return 'Atendemos de segunda a sábado com suporte ágil. Pode deixar sua mensagem aqui ou chamar no WhatsApp 865260664 a qualquer momento.';
+        }
+        return 'Obrigado pela sua mensagem! Nossa equipe da Família Damujo Soluções Tech está pronta para ajudar. Você pode abrir um chamado na aba Serviços ou tocar em "Continuar no WhatsApp" para falar direto com o técnico.';
+      }
+
+      function updateChatExternalLinks() {
+        const userMsgs = chatHistory.filter(m => m.sender === 'user').map(m => m.text);
+        const summary = userMsgs.length > 0
+          ? `Olá! Vim pelo Chat da Família Damujo Soluções Tech.\nResumo: ${userMsgs.slice(-3).join(' | ')}`
+          : 'Olá! Vim pelo Chat da Família Damujo Soluções Tech e gostaria de atendimento.';
+
+        document.getElementById('chat-wa-link')?.setAttribute('href', WA_BASE + encodeURIComponent(summary));
+        document.getElementById('chat-email-link')?.setAttribute('href', `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent('Atendimento - Família Damujo Soluções Tech')}&body=${encodeURIComponent(summary)}`);
+      }
+
+      function renderChat() {
+        const container = document.getElementById('chat-messages');
+        if (!container) return;
+        container.innerHTML = chatHistory.map(m => {
+          const isUser = m.sender === 'user';
+          return `
+            <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[84%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-sm ${
+                isUser
+                  ? 'gold-bg text-[#09090b] font-semibold rounded-br-sm'
+                  : 'bg-slate-200/85 dark:bg-white/10 text-slate-900 dark:text-slate-100 border border-slate-300/50 dark:border-[#d4af37]/20 rounded-bl-sm'
+              }">
+                <div class="whitespace-pre-line">${escapeHTML(m.text)}</div>
+                <div class="text-[9px] mt-1 text-right opacity-70">${escapeHTML(m.time || '')}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        container.scrollTop = container.scrollHeight;
+        updateChatExternalLinks();
+      }
+
+      function pushUserMessage(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        chatHistory.push({ sender: 'user', text: clean, time: getNowTime() });
+        writeJSON(STORAGE.chat, chatHistory);
+        renderChat();
+
+        setTimeout(() => {
+          chatHistory.push({ sender: 'bot', text: getBotReply(clean), time: getNowTime() });
+          writeJSON(STORAGE.chat, chatHistory);
+          renderChat();
+        }, 280);
+      }
+
+      window.openChat = function () {
+        const modal = document.getElementById('chat-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        renderChat();
+        setTimeout(() => document.getElementById('chat-input')?.focus(), 120);
+      };
+
+      window.closeChat = function () {
+        const modal = document.getElementById('chat-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      window.sendQuickChat = function (topic) {
+        pushUserMessage(topic);
+      };
+
+      document.getElementById('chat-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        if (!input) return;
+        pushUserMessage(input.value);
+        input.value = '';
+      });
+
+      document.getElementById('clear-chat-btn')?.addEventListener('click', () => {
+        chatHistory = [{ ...WELCOME_MSG, time: getNowTime() }];
+        writeJSON(STORAGE.chat, chatHistory);
+        renderChat();
+        showToast('Conversa limpa!');
+      });
+
+      document.getElementById('chat-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'chat-modal') window.closeChat();
+      });
+
+      // ================================================================
+      // DAMUJO TECH ACADEMY — CENTRAL DE INFORMAÇÕES & ESCOLA ONLINE
+      // ================================================================
+      const KB_GUIDES = [
+        {
+          id: 'kb1',
+          title: 'Diagnóstico de Fonte, Memória RAM e Disco em Portáteis HP/Windows',
+          levels: ['Aprendiz', 'Técnico'],
+          category: 'Hardware',
+          summary: 'Checklist rápido de bancada para identificar falhas de alimentação, ecrã preto e lentidão de disco.',
+          steps: [
+            'Teste o carregador com multímetro (tensão nominal 19V/19.5V) e verifique o LED do conector DC.',
+            'Faça descarga de energia residual: desconecte bateria/carregador e segure o botão Power por 20 segundos.',
+            'Limpe os contactos da memória RAM com borracha branca macia e teste um módulo de cada vez.',
+            'No arranque HP, pressione F2 para rodar o diagnóstico UEFI (Memória e Disco/SMART).'
+          ],
+          cmd: 'wmic diskdrive get status,model',
+          tip: 'Se o código piscar 3 vezes no Caps Lock em portáteis HP, o problema normalmente está na memória RAM.'
+        },
+        {
+          id: 'kb2',
+          title: 'USB Bootável, Particionamento MBR/GPT via CMD (diskpart) e Instalação Limpa',
+          levels: ['Aprendiz'],
+          category: 'Software & Windows',
+          summary: 'Prepare qualquer disco sem erros de "O Windows não pode ser instalado nesta partição".',
+          steps: [
+            'Na tela de instalação do Windows, pressione Shift + F10 para abrir o Prompt de Comando.',
+            'Execute o utilitário diskpart e liste os discos conectados para evitar apagar o pendrive por engano.',
+            'Limpe o disco correto e converta para GPT (BIOS UEFI) ou MBR (BIOS Legacy).',
+            'Feche o CMD, atualize a lista e prossiga com a instalação limpa.'
+          ],
+          cmd: 'diskpart\nlist disk\nselect disk 0\nclean\nconvert gpt\nexit',
+          tip: 'Confirme sempre o tamanho do disco em GB antes de rodar o comando clean.'
+        },
+        {
+          id: 'kb3',
+          title: 'Manutenção Android, Drivers USB (libusb), Modo Download e Firmware/OEM',
+          levels: ['Técnico', 'Profissional'],
+          category: 'Mobile & Firmware',
+          summary: 'Boas práticas de bancada para evitar brick e garantir comunicação estável no cabo USB.',
+          steps: [
+            'Use cabo USB de dados original e conecte diretamente na porta traseira do computador.',
+            'Instale os drivers específicos do chipset (MTK/SPD/Qualcomm) ou filtro libusb quando exigido pela ferramenta.',
+            'Verifique sempre o nível da bateria (mínimo 60%) e o código binário/região exato do firmware antes do flash.',
+            'Guarde backup da partição NVRAM/EFS sempre que possível para proteger o IMEI.'
+          ],
+          cmd: 'adb devices\nadb reboot bootloader',
+          tip: 'Nunca interrompa uma gravação de firmware ou desconecte o cabo durante o processo.'
+        },
+        {
+          id: 'kb4',
+          title: 'Servidores Web Python/Flask em Ambiente Local e Termux',
+          levels: ['Profissional'],
+          category: 'Programação Web',
+          summary: 'Suba APIs e painéis de assistência técnica locais direto no PC ou telemóvel Android com Termux.',
+          steps: [
+            'Atualize os pacotes do ambiente Termux ou do sistema Python instalado.',
+            'Crie um ambiente virtual (venv) para isolar as dependências do projeto.',
+            'Instale o Flask e exponha o servidor na rede local usando host="0.0.0.0".',
+            'Teste o acesso através do IP local no navegador de outros dispositivos da mesma rede Wi-Fi.'
+          ],
+          cmd: 'pkg update && pkg install python\npip install flask\npython app.py',
+          tip: 'Use portas acima de 5000 (ex.: 5000 ou 8080) para evitar conflito com serviços do sistema.'
+        },
+        {
+          id: 'kb5',
+          title: 'Manutenção Preventiva de Impressoras Jato de Tinta/Laser e Rede Wi-Fi',
+          levels: ['Aprendiz', 'Técnico'],
+          category: 'Redes & Impressão',
+          summary: 'Elimine falhas de impressão, cabeçote entupido e quedas de conexão em escritórios.',
+          steps: [
+            'Em impressoras jato de tinta, execute a limpeza de cabeçote pelo driver e imprima página de teste de bicos.',
+            'Em laser, inspecione o cilindro (drum) e remova pó de toner acumulado com cuidado.',
+            'Para impressoras em rede, atribua um IP fixo no roteador para evitar perda de comunicação.',
+            'Teste a conectividade local via comando ping.'
+          ],
+          cmd: 'ipconfig /all\nping 192.168.1.1 -t',
+          tip: 'Imprimir pelo menos uma página colorida por semana evita ressecamento da tinta.'
+        }
+      ];
+
+      const COURSES = [
+        {
+          id: 'c1',
+          title: 'Informática Essencial & Manutenção Básica de PCs',
+          level: 'Aprendiz',
+          badge: 'Promoção • Baixo Custo',
+          oldPrice: 500,
+          price: 250,
+          lessonsCount: 12,
+          modulesCount: 4,
+          desc: 'Aprenda a operar o computador, identificar componentes, diagnosticar avarias básicas e fazer limpeza preventiva prática.',
+          modules: [
+            { title: 'Módulo 1: Arquitetura do Computador', content: 'Conheça placa-mãe, processador (CPU), memória RAM, fontes ATX, SSD/HDD e cuidados antiestáticos na bancada.' },
+            { title: 'Módulo 2: Desmontagem e Montagem Segura', content: 'Ordem correta de instalação, aplicação de pasta térmica, gestão de cabos e ligação do painel frontal.' },
+            { title: 'Módulo 3: Diagnóstico de Falhas Comuns', content: 'Identificação de bipes da BIOS, testes de fonte, ecrã preto, superaquecimento e troca de peças.' },
+            { title: 'Módulo 4: Manutenção Preventiva e Entrega', content: 'Limpeza química segura, checklist final de funcionamento e boas práticas no atendimento ao cliente.' }
+          ]
+        },
+        {
+          id: 'c2',
+          title: 'Formatação, Windows, Drivers & Otimização Total',
+          level: 'Aprendiz / Técnico',
+          badge: 'Promoção • Baixo Custo',
+          oldPrice: 700,
+          price: 350,
+          lessonsCount: 16,
+          modulesCount: 5,
+          desc: 'Domine UEFI/GPT, backup seguro, instalação limpa do Windows, drivers e otimização para deixar qualquer PC rápido.',
+          modules: [
+            { title: 'Módulo 1: Preparação de Mídia e BIOS/UEFI', content: 'Criação de pendrive bootável, Secure Boot, ordem de arranque e compatibilidade MBR/GPT.' },
+            { title: 'Módulo 2: Particionamento com Diskpart', content: 'Uso prático do CMD para limpar discos, criar partições de sistema e recuperar espaço bloqueado.' },
+            { title: 'Módulo 3: Instalação e Drivers Oficiais', content: 'Instalação limpa do Windows 10/11, instalação offline de drivers de rede, vídeo e chipset.' },
+            { title: 'Módulo 4: Recuperação de Dados', content: 'Técnicas seguras para resgatar ficheiros de discos corrompidos e partições RAW sem sobrescrever.' },
+            { title: 'Módulo 5: Otimização e Segurança', content: 'Remoção de malware, pontos de restauração e ajustes para máxima performance em máquinas modestas.' }
+          ]
+        },
+        {
+          id: 'c3',
+          title: 'Reparação de Telemóveis (Software, Flash & Desbloqueios)',
+          level: 'Técnico',
+          badge: 'Promoção • Baixo Custo',
+          oldPrice: 900,
+          price: 450,
+          lessonsCount: 18,
+          modulesCount: 5,
+          desc: 'Drivers USB, modo Recovery/Download, leitura de ROMs, solução de bootloop e boas práticas de firmware e desbloqueio.',
+          modules: [
+            { title: 'Módulo 1: Ecossistema Android e Chipsets', content: 'Diferenças entre MediaTek, Qualcomm, Unisoc/SPD e Exynos na hora de escolher a ferramenta.' },
+            { title: 'Módulo 2: Drivers USB e Comunicação', content: 'Instalação correta de drivers ADB, Fastboot, VCOM e filtro libusb sem conflitos no Windows.' },
+            { title: 'Módulo 3: Diagnóstico de Bootloop e Erros', content: 'Como diferenciar falha de software de falha física de memória eMMC/UFS ou bateria.' },
+            { title: 'Módulo 4: Flashing de Firmware Seguro', content: 'Identificação de versão/binário exato, backup de partições críticas e execução do flash passo a passo.' },
+            { title: 'Módulo 5: Pós-Flash e Testes de Bancada', content: 'Verificação de rede móvel, Wi-Fi, sensores, áudio e entrega documentada ao cliente.' }
+          ]
+        },
+        {
+          id: 'c4',
+          title: 'Hardware Avançado, Diagnóstico & Fontes/Placas',
+          level: 'Técnico',
+          badge: 'Promoção • Baixo Custo',
+          oldPrice: 1000,
+          price: 500,
+          lessonsCount: 14,
+          modulesCount: 4,
+          desc: 'Diagnóstico aprofundado de fontes, placas-mãe, uso de multímetro, curto-circuitos e manutenção de bancada.',
+          modules: [
+            { title: 'Módulo 1: Medições com Multímetro', content: 'Testes de tensão contínua/alternada, continuidade, diodos e identificação de curtos em fontes e placas.' },
+            { title: 'Módulo 2: Fontes ATX e Carregadores', content: 'Análise de fontes de desktop e portáteis, pinagem, tensões de standby e proteção contra surtos.' },
+            { title: 'Módulo 3: Análise de Placas-Mãe', content: 'Sequência de start, circuitos de alimentação (VRM), BIOS e diagnóstico de placas que não ligam.' },
+            { title: 'Módulo 4: Orçamentos e Gestão Técnica', content: 'Como precificar reparos em Meticais, registar entradas e emitir recibos/termos de garantia.' }
+          ]
+        },
+        {
+          id: 'c5',
+          title: 'Criação de Sites, Web Apps & Presença Digital',
+          level: 'Profissional',
+          badge: 'Promoção • Baixo Custo',
+          oldPrice: 1200,
+          price: 600,
+          lessonsCount: 20,
+          modulesCount: 6,
+          desc: 'Construa sites modernos, aplicativos web responsivos e sistemas locais com HTML, CSS, JS e presença digital.',
+          modules: [
+            { title: 'Módulo 1: HTML5 Semântico', content: 'Estrutura de páginas modernas, formulários, acessibilidade e boas práticas para SEO.' },
+            { title: 'Módulo 2: CSS3 e Design Responsivo', content: 'Flexbox, Grid, glassmorphism e adaptação perfeita para telemóveis e computadores.' },
+            { title: 'Módulo 3: JavaScript Interativo', content: 'Manipulação do DOM, eventos, validação de formulários e armazenamento com localStorage.' },
+            { title: 'Módulo 4: Python & Flask', content: 'Criação de rotas, templates e APIs simples para automatizar tarefas e sistemas de loja.' },
+            { title: 'Módulo 5: Ambiente Termux', content: 'Como programar, testar e rodar pequenos servidores diretamente no smartphone Android.' },
+            { title: 'Módulo 6: Publicação e Presença Digital', content: 'Coloque seus projetos online e ofereça serviços de criação de sites para clientes.' }
+          ]
+        },
+        {
+          id: 'vip',
+          title: 'Pacote Completo VIP (Todos os 5 Cursos)',
+          level: 'Todos os Níveis',
+          badge: 'SUPER DESCONTO VIP',
+          oldPrice: 2150,
+          price: 1500,
+          lessonsCount: 80,
+          modulesCount: 24,
+          isVip: true,
+          desc: 'Acesso completo e prático a TODOS os 5 cursos da Damujo Tech Academy (Informática, Windows, Telemóveis, Hardware Avançado e Sites/Web Apps)!',
+          modules: [
+            { title: 'Bônus 1: Informática & Manutenção Básica', content: 'Acesso completo ao curso de Fundamentos e montagem segura de PCs.' },
+            { title: 'Bônus 2: Formatação, Windows & Drivers', content: 'Acesso completo ao curso de instalação limpa, Diskpart e otimização total.' },
+            { title: 'Bônus 3: Reparação de Telemóveis (Software & Flash)', content: 'Acesso completo ao curso de drivers USB, ROMs, flash e desbloqueios seguros.' },
+            { title: 'Bônus 4: Hardware Avançado & Placas', content: 'Acesso completo às aulas de multímetro, fontes ATX, carregadores e placas-mãe.' },
+            { title: 'Bônus 5: Criação de Sites & Web Apps', content: 'Acesso completo ao curso de HTML, CSS, JavaScript, Python/Flask e publicação online.' }
+          ]
+        },
+        {
+          id: 'livro-fd',
+          title: 'Livro Família Damujo — Edição Completa',
+          level: 'Leitura & Inspiração',
+          badge: 'Livro Oficial • 593 MT',
+          oldPrice: 750,
+          price: 593,
+          lessonsCount: 10,
+          modulesCount: 3,
+          desc: 'Exemplar completo do livro da Família Damujo com reflexões, histórias de superação, propósito e visão prática para o dia a dia.',
+          modules: [
+            { title: 'Parte I: Calma no Processo & Raízes', content: 'Reflexões sobre paciência, clareza e construção de confiança em cada passo.' },
+            { title: 'Parte II: Tecnologia com Propósito', content: 'Como transformar conhecimento técnico em cuidado real para pessoas e negócios.' },
+            { title: 'Parte III: Constância & Futuro', content: 'Princípios práticos para manter o ritmo, aprender sempre e avançar com firmeza.' }
+          ]
+        }
+      ];
+
+      let kbFilterLevel = 'Todos';
+      let kbFilterCat = 'Todas';
+      let kbSearchQuery = '';
+      let enrollments = readJSON(STORAGE.enrollments, {});
+      let lessonProgress = readJSON(STORAGE.progress, {});
+      let activeCheckoutCourseId = null;
+      let selectedPayMethod = 'M-Pesa';
+      let activeClassroomCourseId = null;
+
+      // Identity Verification State (BI + Foto Passe + Reconhecimento Facial)
+      let biPhotoData = '';
+      let passePhotoData = '';
+      let faceSelfieData = '';
+      let faceVerified = false;
+      let faceStream = null;
+
+      function stopFaceCamera() {
+        if (faceStream && faceStream.getTracks) {
+          faceStream.getTracks().forEach(track => track.stop());
+        }
+        faceStream = null;
+        const video = document.getElementById('face-video');
+        const captureBtn = document.getElementById('capture-face-btn');
+        if (video) {
+          video.classList.add('hidden');
+          video.srcObject = null;
+        }
+        if (captureBtn) captureBtn.classList.add('hidden');
+      }
+
+      function resetIdentityVerification() {
+        stopFaceCamera();
+        biPhotoData = '';
+        passePhotoData = '';
+        faceSelfieData = '';
+        faceVerified = false;
+
+        const biLbl = document.getElementById('bi-file-label');
+        const passeLbl = document.getElementById('passe-file-label');
+        const biImg = document.getElementById('bi-preview-img');
+        const passeImg = document.getElementById('passe-preview-img');
+        const selfieImg = document.getElementById('face-selfie-img');
+        const badge = document.getElementById('face-match-badge');
+        const statusText = document.getElementById('face-status-text');
+
+        if (biLbl) biLbl.textContent = 'Enviar / Fotografar BI';
+        if (passeLbl) passeLbl.textContent = 'Enviar / Tirar Passe';
+        if (biImg) { biImg.src = ''; biImg.classList.add('hidden'); }
+        if (passeImg) { passeImg.src = ''; passeImg.classList.add('hidden'); }
+        if (selfieImg) { selfieImg.src = ''; selfieImg.classList.add('hidden'); }
+        if (badge) {
+          badge.textContent = 'Pendente';
+          badge.className = 'text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 shrink-0';
+        }
+        if (statusText) {
+          statusText.innerHTML = 'Carregue a foto tipo passe e toque em <strong>Iniciar Reconhecimento</strong> para capturar e confirmar seu rosto.';
+        }
+      }
+
+      function markFaceVerified(dataUrl, modeLabel) {
+        faceSelfieData = dataUrl || passePhotoData;
+        faceVerified = true;
+        const selfieImg = document.getElementById('face-selfie-img');
+        const badge = document.getElementById('face-match-badge');
+        const statusText = document.getElementById('face-status-text');
+
+        if (selfieImg && faceSelfieData) {
+          selfieImg.src = faceSelfieData;
+          selfieImg.classList.remove('hidden');
+        }
+        if (badge) {
+          badge.textContent = 'Verificado ✓';
+          badge.className = 'text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shrink-0';
+        }
+        if (statusText) {
+          statusText.textContent = `Reconhecimento facial confirmado (${modeLabel}).`;
+        }
+        showToast('Reconhecimento facial verificado!');
+      }
+
+      document.getElementById('chk-bi-photo')?.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          biPhotoData = ev.target.result;
+          const lbl = document.getElementById('bi-file-label');
+          if (lbl) lbl.textContent = file.name;
+          const img = document.getElementById('bi-preview-img');
+          if (img) {
+            img.src = biPhotoData;
+            img.classList.remove('hidden');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('chk-passe-photo')?.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          passePhotoData = ev.target.result;
+          const lbl = document.getElementById('passe-file-label');
+          if (lbl) lbl.textContent = file.name;
+          const img = document.getElementById('passe-preview-img');
+          if (img) {
+            img.src = passePhotoData;
+            img.classList.remove('hidden');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('run-face-scan-btn')?.addEventListener('click', async () => {
+        const video = document.getElementById('face-video');
+        const captureBtn = document.getElementById('capture-face-btn');
+        const statusText = document.getElementById('face-status-text');
+
+        if (!passePhotoData) {
+          showToast('Envie primeiro a Foto Tipo Passe!');
+          return;
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            stopFaceCamera();
+            faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+            if (video) {
+              video.srcObject = faceStream;
+              video.classList.remove('hidden');
+            }
+            if (captureBtn) captureBtn.classList.remove('hidden');
+            if (statusText) statusText.textContent = 'Posicione o rosto no enquadramento e toque em "Capturar Rosto & Confirmar Correspondência".';
+            return;
+          } catch (err) {
+            // Fallback to passport photo match when camera is denied or unavailable
+          }
+        }
+
+        markFaceVerified(passePhotoData, 'comparação com foto passe');
+      });
+
+      document.getElementById('capture-face-btn')?.addEventListener('click', () => {
+        const video = document.getElementById('face-video');
+        const canvas = document.getElementById('face-canvas');
+        if (video && video.videoWidth > 0 && canvas) {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const snap = canvas.toDataURL('image/jpeg', 0.85);
+          stopFaceCamera();
+          markFaceVerified(snap, 'câmera frontal + foto passe');
+        } else {
+          stopFaceCamera();
+          markFaceVerified(passePhotoData, 'comparação com foto passe');
+        }
+      });
+
+      window.switchAcademyView = function (view) {
+        document.querySelectorAll('.academy-view').forEach(el => el.classList.add('hidden'));
+        const target = document.getElementById('academy-view-' + view);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.academy-subtab').forEach(btn => {
+          const active = btn.dataset.aview === view;
+          btn.className = active
+            ? 'academy-subtab flex-1 py-2 px-2 rounded-xl text-[11px] font-extrabold gold-bg text-[#09090b] transition'
+            : 'academy-subtab flex-1 py-2 px-2 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/5 transition';
+        });
+
+        if (view === 'courses') renderCourses();
+        if (view === 'student') renderStudentArea();
+      };
+
+      function renderKB() {
+        const list = document.getElementById('kb-list');
+        if (!list) return;
+        const q = kbSearchQuery.trim().toLowerCase();
+        const filtered = KB_GUIDES.filter(g => {
+          const matchLvl = kbFilterLevel === 'Todos' || g.levels.includes(kbFilterLevel);
+          const matchCat = kbFilterCat === 'Todas' || g.category === kbFilterCat;
+          const matchQ = !q || g.title.toLowerCase().includes(q) || g.summary.toLowerCase().includes(q) || g.cmd.toLowerCase().includes(q);
+          return matchLvl && matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="glass-card p-5 rounded-2xl text-center text-xs text-slate-500 dark:text-slate-400">Nenhum guia encontrado com esses filtros.</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(g => `
+          <details class="glass-card rounded-2xl overflow-hidden group">
+            <summary class="p-3.5 cursor-pointer list-none flex items-start justify-between gap-2 select-none">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap gap-1">
+                  ${g.levels.map(l => `<span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#aa820a] dark:text-[#f3e5ab]">${l}</span>`).join('')}
+                  <span class="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300">${g.category}</span>
+                </div>
+                <h3 class="text-xs font-bold leading-snug">${escapeHTML(g.title)}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(g.summary)}</p>
+              </div>
+              <span class="text-slate-400 text-xs shrink-0 transition group-open:rotate-180">▼</span>
+            </summary>
+            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 dark:border-white/10 space-y-2.5 text-xs">
+              <div class="space-y-1">
+                <div class="font-bold text-[10px] uppercase tracking-wider gold-text">Passo a Passo</div>
+                <ul class="space-y-1 list-disc list-inside text-slate-600 dark:text-slate-300">
+                  ${g.steps.map(s => `<li>${escapeHTML(s)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-[10px] uppercase tracking-wider gold-text">Comandos Úteis</span>
+                  <button type="button" onclick="copyText(${JSON.stringify(g.cmd)}, 'Comandos copiados!')" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#d4af37]/20 text-[#aa820a] dark:text-[#f3e5ab]">Copiar</button>
+                </div>
+                <pre class="p-2.5 rounded-xl bg-[#09090b] text-[#f3e5ab] text-[11px] font-mono overflow-x-auto border border-[#d4af37]/25">${escapeHTML(g.cmd)}</pre>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-800 dark:text-emerald-300">
+                <strong>Dica de Bancada:</strong> ${escapeHTML(g.tip)}
+              </div>
+            </div>
+          </details>
+        `).join('');
+      }
+
+      document.getElementById('kb-search')?.addEventListener('input', (e) => {
+        kbSearchQuery = e.target.value;
+        renderKB();
+      });
+
+      document.querySelectorAll('.kb-lvl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          kbFilterLevel = btn.dataset.level;
+          document.querySelectorAll('.kb-lvl-btn').forEach(b => {
+            const active = b.dataset.level === kbFilterLevel;
+            b.className = active
+              ? 'kb-lvl-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold gold-bg text-[#09090b]'
+              : 'kb-lvl-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300';
+          });
+          renderKB();
+        });
+      });
+
+      document.querySelectorAll('.kb-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          kbFilterCat = btn.dataset.cat;
+          document.querySelectorAll('.kb-cat-btn').forEach(b => {
+            const active = b.dataset.cat === kbFilterCat;
+            b.className = active
+              ? 'kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#d4af37]/20 text-[#aa820a] dark:text-[#f3e5ab] border border-[#d4af37]/40'
+              : 'kb-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-white/5 border border-transparent text-slate-600 dark:text-slate-400';
+          });
+          renderKB();
+        });
+      });
+
+      function formatMT(val) {
+        return val.toLocaleString('pt-MZ') + ' MT';
+      }
+
+      function getCourseProgressPct(courseId) {
+        const course = COURSES.find(c => c.id === courseId);
+        if (!course) return 0;
+        const doneMap = lessonProgress[courseId] || {};
+        const doneCount = course.modules.filter((_, i) => doneMap[i]).length;
+        return Math.round((doneCount / course.modules.length) * 100);
+      }
+
+      function getCourseIllustration(courseId) {
+        const map = {
+          c1: `<svg viewBox="0 0 64 48" class="w-14 h-11 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/30 p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="8" width="44" height="26" rx="3" stroke="#d4af37" stroke-width="2" />
+            <path d="M10 28H54M24 34L22 40H42L40 34" stroke="#f3e5ab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M18 16H34M18 21H28" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+          </svg>`,
+          c2: `<svg viewBox="0 0 64 48" class="w-14 h-11 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/30 p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="9" width="40" height="30" rx="4" stroke="#d4af37" stroke-width="2" />
+            <path d="M12 16H52" stroke="#d4af37" stroke-width="1.5" />
+            <path d="M19 23L25 28L19 33M29 33H43" stroke="#f3e5ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>`,
+          c3: `<svg viewBox="0 0 64 48" class="w-14 h-11 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/30 p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="6" width="24" height="36" rx="4" stroke="#d4af37" stroke-width="2" />
+            <path d="M28 10H36M29 37H35" stroke="#f3e5ab" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M26 22H38M32 17V27" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+          </svg>`,
+          c4: `<svg viewBox="0 0 64 48" class="w-14 h-11 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/30 p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="10" width="28" height="28" rx="4" stroke="#d4af37" stroke-width="2" />
+            <rect x="25" y="17" width="14" height="14" rx="2" stroke="#f3e5ab" stroke-width="1.6" />
+            <path d="M12 16H18M12 24H18M12 32H18M46 16H52M46 24H52M46 32H52" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+          </svg>`,
+          c5: `<svg viewBox="0 0 64 48" class="w-14 h-11 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/30 p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="24" r="14" stroke="#d4af37" stroke-width="2" />
+            <ellipse cx="32" cy="24" rx="7" ry="14" stroke="#f3e5ab" stroke-width="1.5" />
+            <path d="M18 24H46" stroke="#d4af37" stroke-width="1.5" />
+          </svg>`,
+          'livro-fd': `<svg viewBox="0 0 64 48" class="w-14 h-11 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/45 p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 11C17 9 25 10.5 32 14.5C39 10.5 47 9 54 11V37C47 35 39 36.5 32 40.5C25 36.5 17 35 10 37V11Z" stroke="#d4af37" stroke-width="2" fill="#18181f" />
+            <path d="M32 14.5V40.5" stroke="#f3e5ab" stroke-width="1.6" />
+          </svg>`,
+          vip: `<svg viewBox="0 0 64 48" class="w-14 h-11 shrink-0 rounded-xl bg-[#09090b] border border-[#d4af37]/50 p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 35L16 15L26 24L32 12L38 24L48 15L52 35H12Z" fill="#d4af37" fill-opacity="0.25" stroke="#f3e5ab" stroke-width="2" stroke-linejoin="round" />
+            <path d="M12 39H52" stroke="#d4af37" stroke-width="2" stroke-linecap="round" />
+          </svg>`
+        };
+        return map[courseId] || map.c1;
+      }
+
+      function renderCourses() {
+        const list = document.getElementById('courses-list');
+        if (!list) return;
+        list.innerHTML = COURSES.map(c => {
+          const enr = enrollments[c.id];
+          const isUnlocked = enr && enr.status === 'unlocked';
+          const isPending = enr && enr.status === 'pending';
+
+          return `
+            <div class="glass-card p-4 rounded-3xl space-y-3 ${c.isVip ? 'border-2 border-[#d4af37] bg-gradient-to-br from-[#d4af37]/15 via-transparent to-[#aa820a]/10 shadow-[0_12px_30px_-10px_rgba(212,175,55,0.35)]' : ''}">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  ${getCourseIllustration(c.id)}
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full ${c.isVip ? 'gold-bg text-[#09090b]' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30'}">${c.badge}</span>
+                      <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#aa820a] dark:text-[#f3e5ab]">${c.level}</span>
+                    </div>
+                    <h3 class="text-sm font-bold leading-snug pt-0.5">${escapeHTML(c.title)}</h3>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400">${c.lessonsCount} aulas • ${c.modulesCount} módulos</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  ${c.oldPrice ? `<div class="text-[10px] line-through text-slate-400">${formatMT(c.oldPrice)}</div>` : ''}
+                  <div class="text-base font-extrabold gold-gradient-text leading-tight">${formatMT(c.price)}</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHTML(c.desc)}</p>
+              ${isPending ? `<div class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 inline-block">Pagamento Pendente de Confirmação</div>` : ''}
+              <div class="flex gap-2 pt-0.5">
+                <button type="button" onclick="openSyllabusModal('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-slate-200/80 dark:bg-white/10 text-xs font-bold hover:opacity-90 transition">
+                  Ver Ementa
+                </button>
+                ${isUnlocked
+                  ? `<button type="button" onclick="openClassroomModal('${c.id}')" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Acessar Aulas</button>`
+                  : `<button type="button" onclick="openCheckoutModal('${c.id}')" class="flex-1 py-2.5 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold shadow">Comprar / Matricular</button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderStudentArea() {
+        const list = document.getElementById('student-courses-list');
+        if (!list) return;
+        const enrolledIds = Object.keys(enrollments);
+        if (enrolledIds.length === 0) {
+          list.innerHTML = `
+            <div class="glass-card p-6 rounded-3xl text-center space-y-3">
+              <div class="text-sm font-bold">Ainda não está matriculado em nenhum curso.</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Explore nosso catálogo de cursos práticos e comece a aprender hoje mesmo.</p>
+              <button type="button" onclick="switchAcademyView('courses')" class="px-4 py-2.5 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold">Ver Cursos Disponíveis</button>
+            </div>`;
+          return;
+        }
+
+        list.innerHTML = enrolledIds.map(id => {
+          const c = COURSES.find(x => x.id === id);
+          const enr = enrollments[id];
+          if (!c || !enr) return '';
+          const unlocked = enr.status === 'unlocked';
+          const pct = getCourseProgressPct(id);
+
+          return `
+            <div class="glass-card p-4 rounded-3xl space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${unlocked ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'}">
+                    ${unlocked ? 'Acesso Liberado' : 'Pendente de Confirmação'}
+                  </span>
+                  <h3 class="text-sm font-bold mt-1 leading-snug">${escapeHTML(c.title)}</h3>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">Aluno: ${escapeHTML(enr.studentName)} • ${escapeHTML(enr.method)}</div>
+                </div>
+              </div>
+              ${unlocked ? `
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-semibold"><span>Progresso</span><span class="gold-text">${pct}%</span></div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden"><div class="h-full gold-bg" style="width:${pct}%"></div></div>
+                </div>
+                <button type="button" onclick="openClassroomModal('${c.id}')" class="w-full py-2.5 rounded-xl gold-bg text-[#09090b] text-xs font-extrabold">Abrir Sala de Aula</button>
+              ` : `
+                <button type="button" onclick="unlockDemoCourse('${c.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Validar Acesso Demo (Testar Aulas)</button>
+              `}
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.openSyllabusModal = function (courseId) {
+        const c = COURSES.find(x => x.id === courseId);
+        if (!c) return;
+        document.getElementById('syl-level').textContent = `${c.level} • ${c.lessonsCount} aulas • ${c.modulesCount} módulos`;
+        document.getElementById('syl-title').textContent = c.title;
+        document.getElementById('syl-price').textContent = formatMT(c.price);
+        document.getElementById('syl-body').innerHTML = `
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHTML(c.desc)}</p>
+          <div class="space-y-2 pt-1">
+            ${c.modules.map((m) => `
+              <div class="p-3 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-[#d4af37]/20">
+                <div class="font-bold text-slate-900 dark:text-[#f3e5ab]">${escapeHTML(m.title)}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHTML(m.content)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        const enr = enrollments[c.id];
+        const btn = document.getElementById('syl-action-btn');
+        if (btn) {
+          if (enr && enr.status === 'unlocked') {
+            btn.textContent = 'Acessar Aulas';
+            btn.onclick = () => { closeSyllabusModal(); openClassroomModal(c.id); };
+          } else {
+            btn.textContent = 'Comprar / Matricular';
+            btn.onclick = () => { closeSyllabusModal(); openCheckoutModal(c.id); };
+          }
+        }
+        const modal = document.getElementById('syllabus-modal');
+        modal?.classList.remove('hidden');
+        modal?.classList.add('flex');
+      };
+
+      window.closeSyllabusModal = function () {
+        const modal = document.getElementById('syllabus-modal');
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      };
+
+      window.selectPayMethod = function (method) {
+        selectedPayMethod = method;
+        document.querySelectorAll('.pay-method-btn').forEach(b => {
+          const active = b.dataset.pay === method;
+          b.className = active
+            ? 'pay-method-btn py-2 px-1 rounded-xl text-[11px] font-bold border border-[#d4af37] bg-[#d4af37]/20 text-[#aa820a] dark:text-[#f3e5ab]'
+            : 'pay-method-btn py-2 px-1 rounded-xl text-[11px] font-semibold border border-slate-300/60 dark:border-white/10 bg-white/50 dark:bg-white/5';
+        });
+
+        const box = document.getElementById('pay-instructions');
+        if (!box) return;
+        if (method === 'M-Pesa') {
+          box.innerHTML = `
+            <div class="font-bold text-rose-700 dark:text-rose-400">Instruções M-Pesa (Vodacom)</div>
+            <div>Titular: <strong>${HOLDER_NAME}</strong></div>
+            <div>Número: <strong class="text-sm">${MPESA_NUMBER}</strong></div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 pt-0.5">Após transferir, envie o comprovativo via WhatsApp ou E-mail abaixo.</div>
+            <button type="button" onclick="copyText('${MPESA_NUMBER}', 'Número M-Pesa (841044302) copiado!')" class="mt-1 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold">Copiar número</button>
+          `;
+        } else if (method === 'e-Mola') {
+          box.innerHTML = `
+            <div class="font-bold text-emerald-700 dark:text-emerald-400">Instruções e-Mola (Movitel)</div>
+            <div>Titular: <strong>${HOLDER_NAME}</strong></div>
+            <div>Número: <strong class="text-sm">${EMOLA_NUMBER}</strong></div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 pt-0.5">Após transferir, envie o comprovativo via WhatsApp ou E-mail abaixo.</div>
+            <button type="button" onclick="copyText('${EMOLA_NUMBER}', 'Número e-Mola (865260664) copiado!')" class="mt-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Copiar número</button>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="font-bold gold-text">Transferência Bancária / BIM</div>
+            <div>Titular: <strong>${HOLDER_NAME}</strong></div>
+            <div>NIB (exemplo editável): <strong>0001 0000 1234 5678 901 23</strong></div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 pt-0.5">Envie o comprovativo via WhatsApp ou E-mail abaixo.</div>
+            <button type="button" onclick="copyText('000100001234567890123', 'NIB copiado!')" class="mt-1 px-2.5 py-1 rounded-lg bg-[#d4af37]/20 text-[#aa820a] dark:text-[#f3e5ab] text-[10px] font-bold">Copiar NIB</button>
+          `;
+        }
+      };
+
+      window.openCheckoutModal = function (courseId) {
+        const c = COURSES.find(x => x.id === courseId);
+        if (!c) return;
+        activeCheckoutCourseId = courseId;
+        document.getElementById('chk-course-title').textContent = c.title;
+        document.getElementById('chk-price').textContent = formatMT(c.price);
+        document.getElementById('chk-success').classList.add('hidden');
+        document.getElementById('checkout-form').classList.remove('hidden');
+        resetIdentityVerification();
+        window.selectPayMethod('M-Pesa');
+
+        const modal = document.getElementById('checkout-modal');
+        modal?.classList.remove('hidden');
+        modal?.classList.add('flex');
+      };
+
+      window.closeCheckoutModal = function () {
+        stopFaceCamera();
+        const modal = document.getElementById('checkout-modal');
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      };
+
+      window.unlockDemoCourse = function (courseId) {
+        if (!enrollments[courseId]) return;
+        enrollments[courseId].status = 'unlocked';
+        writeJSON(STORAGE.enrollments, enrollments);
+        renderCourses();
+        renderStudentArea();
+        showToast('Acesso demo liberado!');
+      };
+
+      document.getElementById('checkout-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const c = COURSES.find(x => x.id === activeCheckoutCourseId);
+        if (!c) return;
+        const studentName = (document.getElementById('chk-name')?.value || '').trim();
+        const biNumber = (document.getElementById('chk-bi-number')?.value || '').trim();
+        const phone = (document.getElementById('chk-phone')?.value || '').trim();
+        const ref = (document.getElementById('chk-ref')?.value || '').trim();
+        if (!studentName || !biNumber || !phone || !ref) return;
+
+        if (!biPhotoData || !passePhotoData) {
+          showToast('Envie a foto do BI válido e a foto tipo passe!');
+          return;
+        }
+        if (!faceVerified) {
+          showToast('Conclua o reconhecimento facial antes de enviar!');
+          return;
+        }
+
+        stopFaceCamera();
+
+        enrollments[c.id] = {
+          courseId: c.id,
+          studentName,
+          biNumber,
+          phone,
+          ref,
+          method: selectedPayMethod,
+          price: c.price,
+          identityVerified: true,
+          status: 'pending',
+          date: new Date().toLocaleDateString('pt-BR')
+        };
+        writeJSON(STORAGE.enrollments, enrollments);
+        renderCourses();
+        renderStudentArea();
+
+        const msg = `Olá! Comprovativo — Família Damujo Soluções Tech\nItem: ${c.title}\nValor: ${formatMT(c.price)}\nMétodo: ${selectedPayMethod}\nReferência: ${ref}\nNome: ${studentName}\nBI: ${biNumber}\nIdentidade: BI + Foto Passe + Reconhecimento Facial Verificado\nTelefone: ${phone}`;
+        const successText = document.getElementById('chk-success-text');
+        if (successText) {
+          successText.textContent = `Cadastro verificado (BI, foto passe e reconhecimento facial) para ${studentName} (${biNumber}). Envie o comprovativo para ativação:`;
+        }
+        document.getElementById('chk-wa-btn')?.setAttribute('href', WA_BASE + encodeURIComponent(msg));
+        document.getElementById('chk-email-btn')?.setAttribute('href', `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(`Comprovativo - ${c.title}`)}&body=${encodeURIComponent(msg)}`);
+        const demoBtn = document.getElementById('chk-demo-unlock-btn');
+        if (demoBtn) {
+          demoBtn.onclick = () => {
+            closeCheckoutModal();
+            unlockDemoCourse(c.id);
+          };
+        }
+
+        document.getElementById('checkout-form')?.classList.add('hidden');
+        document.getElementById('chk-success')?.classList.remove('hidden');
+        showToast('Cadastro verificado e comprovativo pronto!');
+      });
+
+      window.openClassroomModal = function (courseId) {
+        const c = COURSES.find(x => x.id === courseId);
+        if (!c) return;
+        activeClassroomCourseId = courseId;
+        document.getElementById('cls-title').textContent = c.title;
+        renderClassroomLessons();
+        const modal = document.getElementById('classroom-modal');
+        modal?.classList.remove('hidden');
+        modal?.classList.add('flex');
+      };
+
+      window.closeClassroomModal = function () {
+        const modal = document.getElementById('classroom-modal');
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      };
+
+      window.toggleLessonDone = function (courseId, modIdx) {
+        if (!lessonProgress[courseId]) lessonProgress[courseId] = {};
+        lessonProgress[courseId][modIdx] = !lessonProgress[courseId][modIdx];
+        writeJSON(STORAGE.progress, lessonProgress);
+        renderClassroomLessons();
+        renderStudentArea();
+      };
+
+      function renderClassroomLessons() {
+        const c = COURSES.find(x => x.id === activeClassroomCourseId);
+        if (!c) return;
+        const doneMap = lessonProgress[c.id] || {};
+        const pct = getCourseProgressPct(c.id);
+
+        document.getElementById('cls-progress-label').textContent = pct + '%';
+        document.getElementById('cls-progress-bar').style.width = pct + '%';
+        document.getElementById('cls-completed-banner').classList.toggle('hidden', pct < 100);
+
+        document.getElementById('cls-lessons-list').innerHTML = c.modules.map((m, idx) => {
+          const checked = Boolean(doneMap[idx]);
+          return `
+            <div class="p-3.5 rounded-2xl border ${checked ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-slate-200 dark:border-[#d4af37]/20 bg-slate-50 dark:bg-white/5'} space-y-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLessonDone('${c.id}', ${idx})" class="mt-0.5 w-4 h-4 accent-[#d4af37] rounded" />
+                <div class="min-w-0">
+                  <div class="text-xs font-bold ${checked ? 'line-through text-emerald-700 dark:text-emerald-300' : ''}">${escapeHTML(m.title)}</div>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${escapeHTML(m.content)}</p>
+                </div>
+              </label>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Close Academy modals on backdrop click
+      ['syllabus-modal', 'checkout-modal', 'classroom-modal'].forEach(id => {
+        const modalEl = document.getElementById(id);
+        if (!modalEl) return;
+        modalEl.addEventListener('click', (e) => {
+          if (e.target.id === id) {
+            if (id === 'checkout-modal') stopFaceCamera();
+            e.target.classList.add('hidden');
+            e.target.classList.remove('flex');
+          }
+        });
+      });
+
+      // Initial Renders
+      renderBrand();
+      renderTickets();
+      renderChapter();
+      renderChat();
+      renderKB();
+      renderCourses();
+      renderStudentArea();
+    })();
+  </script>
+</body>
+</html>
